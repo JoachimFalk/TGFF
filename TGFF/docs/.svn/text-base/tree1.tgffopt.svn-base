@@ -1,0 +1,24 @@
+# Basic definitions
+seed 1
+period_mul 1
+tg_cnt 1
+
+# Note, this only sets lower bound for number of tasks
+task_cnt 30 1
+task_degree 1 3
+
+
+#-------------------------------------------------
+# Output commands
+#-------------------------------------------------
+tg_write
+eps_write
+vcg_write
+
+table_label COMMUN
+table_cnt 3
+table_offset COMMUN 12
+table_attrib price 80 20
+type_attrib exec_time 50 20
+trans_write
+

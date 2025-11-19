@@ -1,0 +1,237 @@
+%!PS-Adobe-2.0
+%%Creator: TGFF by R. Dick and D. Rhodes
+%%Pages: 1
+%%Title: sp_simple.eps
+0.2 setlinewidth
+/Courier findfont 15 scalefont setfont
+newpath 50 648 moveto (TASK_GRAPH 0) show
+newpath 50 633 moveto (  Period= 700) show
+newpath 50 618 moveto (  In/Out Degree Limits= 5 / 5) show
+newpath 115 600 moveto 115 575 lineto stroke
+newpath 115 575 moveto 140 575 lineto stroke
+newpath 140 575 moveto 140 600 lineto stroke
+newpath 140 600 moveto 115 600 lineto stroke
+newpath 115 582 moveto (0) show
+newpath 103 225 moveto 103 200 lineto stroke
+newpath 103 200 moveto 128 200 lineto stroke
+newpath 128 200 moveto 128 225 lineto stroke
+newpath 128 225 moveto 103 225 lineto stroke
+newpath 103 207 moveto (1) show
+newpath 103 537 moveto 103 512 lineto stroke
+newpath 103 512 moveto 128 512 lineto stroke
+newpath 128 512 moveto 128 537 lineto stroke
+newpath 128 537 moveto 103 537 lineto stroke
+newpath 103 519 moveto (2) show
+newpath 77 475 moveto 77 450 lineto stroke
+newpath 77 450 moveto 102 450 lineto stroke
+newpath 102 450 moveto 102 475 lineto stroke
+newpath 102 475 moveto 77 475 lineto stroke
+newpath 77 457 moveto (3) show
+newpath 56 412 moveto 56 387 lineto stroke
+newpath 56 387 moveto 81 387 lineto stroke
+newpath 81 387 moveto 81 412 lineto stroke
+newpath 81 412 moveto 56 412 lineto stroke
+newpath 56 394 moveto (4) show
+newpath 56 350 moveto 56 325 lineto stroke
+newpath 56 325 moveto 81 325 lineto stroke
+newpath 81 325 moveto 81 350 lineto stroke
+newpath 81 350 moveto 56 350 lineto stroke
+newpath 56 332 moveto (5) show
+newpath 77 287 moveto 77 262 lineto stroke
+newpath 77 262 moveto 102 262 lineto stroke
+newpath 102 262 moveto 102 287 lineto stroke
+newpath 102 287 moveto 77 287 lineto stroke
+newpath 77 269 moveto (6) show
+newpath 166 537 moveto 166 512 lineto stroke
+newpath 166 512 moveto 191 512 lineto stroke
+newpath 191 512 moveto 191 537 lineto stroke
+newpath 191 537 moveto 166 537 lineto stroke
+newpath 166 519 moveto (7) show
+newpath 139 475 moveto 139 450 lineto stroke
+newpath 139 450 moveto 164 450 lineto stroke
+newpath 164 450 moveto 164 475 lineto stroke
+newpath 164 475 moveto 139 475 lineto stroke
+newpath 139 457 moveto (8) show
+newpath 118 412 moveto 118 387 lineto stroke
+newpath 118 387 moveto 143 387 lineto stroke
+newpath 143 387 moveto 143 412 lineto stroke
+newpath 143 412 moveto 118 412 lineto stroke
+newpath 118 394 moveto (9) show
+newpath 118 350 moveto 118 325 lineto stroke
+newpath 118 325 moveto 143 325 lineto stroke
+newpath 143 325 moveto 143 350 lineto stroke
+newpath 143 350 moveto 118 350 lineto stroke
+newpath 118 332 moveto (10) show
+newpath 139 287 moveto 139 262 lineto stroke
+newpath 139 262 moveto 164 262 lineto stroke
+newpath 164 262 moveto 164 287 lineto stroke
+newpath 164 287 moveto 139 287 lineto stroke
+newpath 139 269 moveto (11) show
+newpath 228 537 moveto 228 512 lineto stroke
+newpath 228 512 moveto 253 512 lineto stroke
+newpath 253 512 moveto 253 537 lineto stroke
+newpath 253 537 moveto 228 537 lineto stroke
+newpath 228 519 moveto (12) show
+newpath 202 475 moveto 202 450 lineto stroke
+newpath 202 450 moveto 227 450 lineto stroke
+newpath 227 450 moveto 227 475 lineto stroke
+newpath 227 475 moveto 202 475 lineto stroke
+newpath 202 457 moveto (13) show
+newpath 181 412 moveto 181 387 lineto stroke
+newpath 181 387 moveto 206 387 lineto stroke
+newpath 206 387 moveto 206 412 lineto stroke
+newpath 206 412 moveto 181 412 lineto stroke
+newpath 181 394 moveto (14) show
+newpath 181 350 moveto 181 325 lineto stroke
+newpath 181 325 moveto 206 325 lineto stroke
+newpath 206 325 moveto 206 350 lineto stroke
+newpath 206 350 moveto 181 350 lineto stroke
+newpath 181 332 moveto (15) show
+newpath 202 287 moveto 202 262 lineto stroke
+newpath 202 262 moveto 227 262 lineto stroke
+newpath 227 262 moveto 227 287 lineto stroke
+newpath 227 287 moveto 202 287 lineto stroke
+newpath 202 269 moveto (16) show
+newpath 291 537 moveto 291 512 lineto stroke
+newpath 291 512 moveto 316 512 lineto stroke
+newpath 316 512 moveto 316 537 lineto stroke
+newpath 316 537 moveto 291 537 lineto stroke
+newpath 291 519 moveto (17) show
+newpath 264 475 moveto 264 450 lineto stroke
+newpath 264 450 moveto 289 450 lineto stroke
+newpath 289 450 moveto 289 475 lineto stroke
+newpath 289 475 moveto 264 475 lineto stroke
+newpath 264 457 moveto (18) show
+newpath 243 412 moveto 243 387 lineto stroke
+newpath 243 387 moveto 268 387 lineto stroke
+newpath 268 387 moveto 268 412 lineto stroke
+newpath 268 412 moveto 243 412 lineto stroke
+newpath 243 394 moveto (19) show
+newpath 243 350 moveto 243 325 lineto stroke
+newpath 243 325 moveto 268 325 lineto stroke
+newpath 268 325 moveto 268 350 lineto stroke
+newpath 268 350 moveto 243 350 lineto stroke
+newpath 243 332 moveto (20) show
+newpath 264 287 moveto 264 262 lineto stroke
+newpath 264 262 moveto 289 262 lineto stroke
+newpath 289 262 moveto 289 287 lineto stroke
+newpath 289 287 moveto 264 287 lineto stroke
+newpath 264 269 moveto (21) show
+newpath 353 537 moveto 353 512 lineto stroke
+newpath 353 512 moveto 378 512 lineto stroke
+newpath 378 512 moveto 378 537 lineto stroke
+newpath 378 537 moveto 353 537 lineto stroke
+newpath 353 519 moveto (22) show
+newpath 327 475 moveto 327 450 lineto stroke
+newpath 327 450 moveto 352 450 lineto stroke
+newpath 352 450 moveto 352 475 lineto stroke
+newpath 352 475 moveto 327 475 lineto stroke
+newpath 327 457 moveto (23) show
+newpath 306 412 moveto 306 387 lineto stroke
+newpath 306 387 moveto 331 387 lineto stroke
+newpath 331 387 moveto 331 412 lineto stroke
+newpath 331 412 moveto 306 412 lineto stroke
+newpath 306 394 moveto (24) show
+newpath 306 350 moveto 306 325 lineto stroke
+newpath 306 325 moveto 331 325 lineto stroke
+newpath 331 325 moveto 331 350 lineto stroke
+newpath 331 350 moveto 306 350 lineto stroke
+newpath 306 332 moveto (25) show
+newpath 327 287 moveto 327 262 lineto stroke
+newpath 327 262 moveto 352 262 lineto stroke
+newpath 352 262 moveto 352 287 lineto stroke
+newpath 352 287 moveto 327 287 lineto stroke
+newpath 327 269 moveto (26) show
+newpath 127 575 moveto 115 537 lineto stroke
+newpath 115 537 moveto 115 544 lineto stroke
+newpath 115 537 moveto 117 543 lineto stroke
+newpath 115 512 moveto 89 475 lineto stroke
+newpath 89 475 moveto 91 481 lineto stroke
+newpath 89 475 moveto 93 480 lineto stroke
+newpath 89 450 moveto 68 412 lineto stroke
+newpath 68 412 moveto 70 418 lineto stroke
+newpath 68 412 moveto 71 418 lineto stroke
+newpath 68 387 moveto 68 350 lineto stroke
+newpath 68 350 moveto 67 357 lineto stroke
+newpath 68 350 moveto 68 357 lineto stroke
+newpath 68 325 moveto 89 287 lineto stroke
+newpath 89 287 moveto 85 293 lineto stroke
+newpath 89 287 moveto 86 293 lineto stroke
+newpath 89 262 moveto 115 225 lineto stroke
+newpath 115 225 moveto 110 230 lineto stroke
+newpath 115 225 moveto 112 231 lineto stroke
+newpath 127 575 moveto 178 537 lineto stroke
+newpath 178 537 moveto 172 540 lineto stroke
+newpath 178 537 moveto 173 542 lineto stroke
+newpath 178 512 moveto 151 475 lineto stroke
+newpath 151 475 moveto 153 481 lineto stroke
+newpath 151 475 moveto 155 480 lineto stroke
+newpath 151 450 moveto 130 412 lineto stroke
+newpath 130 412 moveto 132 418 lineto stroke
+newpath 130 412 moveto 133 418 lineto stroke
+newpath 130 387 moveto 130 350 lineto stroke
+newpath 130 350 moveto 129 357 lineto stroke
+newpath 130 350 moveto 130 357 lineto stroke
+newpath 130 325 moveto 151 287 lineto stroke
+newpath 151 287 moveto 147 293 lineto stroke
+newpath 151 287 moveto 148 293 lineto stroke
+newpath 151 262 moveto 115 225 lineto stroke
+newpath 115 225 moveto 118 231 lineto stroke
+newpath 115 225 moveto 120 229 lineto stroke
+newpath 127 575 moveto 240 537 lineto stroke
+newpath 240 537 moveto 233 539 lineto stroke
+newpath 240 537 moveto 234 540 lineto stroke
+newpath 240 512 moveto 214 475 lineto stroke
+newpath 214 475 moveto 216 481 lineto stroke
+newpath 214 475 moveto 218 480 lineto stroke
+newpath 214 450 moveto 193 412 lineto stroke
+newpath 193 412 moveto 195 418 lineto stroke
+newpath 193 412 moveto 196 418 lineto stroke
+newpath 193 387 moveto 193 350 lineto stroke
+newpath 193 350 moveto 192 357 lineto stroke
+newpath 193 350 moveto 193 357 lineto stroke
+newpath 193 325 moveto 214 287 lineto stroke
+newpath 214 287 moveto 210 293 lineto stroke
+newpath 214 287 moveto 211 293 lineto stroke
+newpath 214 262 moveto 115 225 lineto stroke
+newpath 115 225 moveto 120 229 lineto stroke
+newpath 115 225 moveto 121 227 lineto stroke
+newpath 127 575 moveto 303 537 lineto stroke
+newpath 303 537 moveto 296 538 lineto stroke
+newpath 303 537 moveto 297 540 lineto stroke
+newpath 303 512 moveto 276 475 lineto stroke
+newpath 276 475 moveto 278 481 lineto stroke
+newpath 276 475 moveto 280 480 lineto stroke
+newpath 276 450 moveto 255 412 lineto stroke
+newpath 255 412 moveto 257 418 lineto stroke
+newpath 255 412 moveto 258 418 lineto stroke
+newpath 255 387 moveto 255 350 lineto stroke
+newpath 255 350 moveto 254 357 lineto stroke
+newpath 255 350 moveto 255 357 lineto stroke
+newpath 255 325 moveto 276 287 lineto stroke
+newpath 276 287 moveto 272 293 lineto stroke
+newpath 276 287 moveto 273 293 lineto stroke
+newpath 276 262 moveto 115 225 lineto stroke
+newpath 115 225 moveto 120 228 lineto stroke
+newpath 115 225 moveto 121 226 lineto stroke
+newpath 127 575 moveto 365 537 lineto stroke
+newpath 365 537 moveto 358 538 lineto stroke
+newpath 365 537 moveto 358 539 lineto stroke
+newpath 365 512 moveto 339 475 lineto stroke
+newpath 339 475 moveto 341 481 lineto stroke
+newpath 339 475 moveto 343 480 lineto stroke
+newpath 339 450 moveto 318 412 lineto stroke
+newpath 318 412 moveto 320 418 lineto stroke
+newpath 318 412 moveto 321 418 lineto stroke
+newpath 318 387 moveto 318 350 lineto stroke
+newpath 318 350 moveto 317 357 lineto stroke
+newpath 318 350 moveto 318 357 lineto stroke
+newpath 318 325 moveto 339 287 lineto stroke
+newpath 339 287 moveto 335 293 lineto stroke
+newpath 339 287 moveto 336 293 lineto stroke
+newpath 339 262 moveto 115 225 lineto stroke
+newpath 115 225 moveto 121 227 lineto stroke
+newpath 115 225 moveto 121 226 lineto stroke
+newpath 103 182 moveto (d=700) show
+%%BoundingBox: 20 152 408 678
+showpage

@@ -1,16 +1,19 @@
-// Copyright 2000 by David Rhodes and Robert Dick.
+// Copyright 2000 by Keith Vallerio, David Rhodes, and Robert Dick.
 // All rights reserved.
 
-#include <stdlib.h>
-#include <math.h>
-#include <string.h>
-#include <iostream.h>
+#include <cstdlib>
+#include <cmath>
+#include <string>
+#include <iostream>
 #include <cmath>
 
 #include "RStd.h"
 #include "ArgPack.h"
 #include "TGraph.h"
 #include "PGraph.h"
+
+using namespace std;
+using namespace rstd;
 
 /*###########################################################################*/
 static const int PSxoff = 50;
@@ -22,17 +25,17 @@ static int	X_min, Y_min,	// actual x/y mins/max used (for BB)
 			X_max, Y_max;
 
 /*===========================================================================*/
-static void i_PS_dag     (ostream&, const RVector<TTdag> &dag, int);
-static void i_PS_node    (ostream&, const RVector<TTdag> &dag, int, int, int);
-static void i_PS_arc     (ostream&, const RVector<TTdag> &dag, int, int, int);
-static void i_PS_deadline(ostream&, const RVector<TTdag> &dag, int, int, int);
-static void i_PS_locnode(TTnode *, int, int, int, int, int,
-					int *, int *, int *, int *);
+static void i_PS_dag     (ostream&, const RVector<TG> &dag, int);
+static void i_PS_node    (ostream&, const RVector<TG> &dag, int, int, int);
+static void i_PS_arc     (ostream&, const RVector<TG> &dag, int, int, int);
+static void i_PS_deadline(ostream&, const RVector<TG> &dag, int, int, int);
+static void i_PS_locnode(int, int, int, int, int,
+					int *, int *, int *, int *, int, int);
 inline static int PS_x_out(int);
 inline static int PS_y_out(int);
 
 /*###########################################################################*/
-void TGraph::print_to_ps(ostream &os) const {
+void TGraph::print_to_ps(ostream & os, const string & filename) const {
 	RASSERT(dag_.size());
 
 	X_min = Y_min = INT_MAX;
@@ -40,7 +43,7 @@ void TGraph::print_to_ps(ostream &os) const {
 
 	// write header
 	os << "%!PS-Adobe-2.0\n%%Creator: TGFF by R. Dick and D. Rhodes\n";
-	os << "%%Pages: 1\n%%Title: " << ArgPack::eps_file_name_ << "\n";
+	os << "%%Pages: 1\n%%Title: " << filename << "\n";
 	os << "0.2 setlinewidth\n";
 
 	int		fmaxw, fmaxh;
@@ -51,10 +54,11 @@ void TGraph::print_to_ps(ostream &os) const {
 	}
 
 	// set font and scale
-	const double min_PS   = (double)min(PSheight, PSwidth);
+	const double min_PS   = static_cast<double> (min(PSheight, PSwidth));
 	const double box_size = min_PS /
-				(1.0 + (double)max(1, max((int)dag_.size() * fmaxw, fmaxh)));
-	int fsize = (int)( box_size / 4.0 );
+				(1.0 + max(1, max(static_cast<int> (dag_.size() * fmaxw),
+								  fmaxh)));
+	int fsize = static_cast<int> ( box_size / 4.0 );
 	os << "/Courier findfont " << fsize << " scalefont setfont\n";
 
 	// DRAW OBJECTS ...
@@ -75,7 +79,7 @@ void TGraph::print_to_ps(ostream &os) const {
 	os << "showpage" << endl;
 }
 /*###########################################################################*/
-void PGraph::print_to_ps(ostream &os) const {
+void PGraph::print_to_ps(ostream & os, const string & filename) const {
 	// ALAS: identical to TGraph version 
 	RASSERT(dag_.size());
 
@@ -84,7 +88,7 @@ void PGraph::print_to_ps(ostream &os) const {
 
 	// write header
 	os << "%!PS-Adobe-2.0\n%%Creator: TGFF by R. Dick and D. Rhodes\n";
-	os << "%%Pages: 1\n%%Title: " << ArgPack::eps_file_name_ << "\n";
+	os << "%%Pages: 1\n%%Title: " << filename << "\n";
 	os << "0.2 setlinewidth\n";
 
 	int		fmaxw, fmaxh;
@@ -95,10 +99,11 @@ void PGraph::print_to_ps(ostream &os) const {
 	}
 
 	// set font and scale
-	const double min_PS   = (double)min(PSheight, PSwidth);
+	const double min_PS   = static_cast<double> (min(PSheight, PSwidth));
 	const double box_size = min_PS /
-				(1.0 + (double)max(1, max((int)dag_.size() * fmaxw, fmaxh)));
-	int fsize = (int)( box_size / 4.0 );
+				(1.0 + max(1, max(static_cast<int> (dag_.size() * fmaxw),
+								  fmaxh)));
+	int fsize = static_cast<int> ( box_size / 4.0 );
 	os << "/Courier findfont " << fsize << " scalefont setfont\n";
 
 	// DRAW OBJECTS ...
@@ -140,13 +145,13 @@ inline static int PS_y_out(int y) {
 
 // ---------------------------------------------------------------------------
 
-static void i_PS_locnode(TTnode *n, int maxw, int maxh, int fsize, int indx,
-int numx, int *x1, int *x2, int *y1, int *y2) {
+static void i_PS_locnode(int maxw, int maxh, int fsize, int indx,
+int numx, int *x1, int *x2, int *yy1, int *yy2, int h, int w) {
 	RASSERT(numx > 0);
 	double PS_pert_size = 0.4;
-	double min_PS   = (double)min(PSheight,PSwidth);
+	double min_PS   = static_cast<double> (min(PSheight,PSwidth));
 	double box_size = min_PS /
-						(1.0 + (double)max(1, max(numx*maxw,maxh)));
+					(1.0 + static_cast<double> (max(1, max(numx*maxw,maxh))));
 	double taskoffset = indx * (min_PS / numx);
 
 	// Let x position vary slightly with vertical to get some skewing
@@ -154,36 +159,37 @@ int numx, int *x1, int *x2, int *y1, int *y2) {
 	//
 	// SIMPLEST, JUST DO: double xadjust = 0.0;
 
-	double phi = 6.28 * ((double)n->h) / ((double)maxh);
+	double phi = 6.28 * static_cast<double> (h) /
+									static_cast<double> (maxh);
 	double xadjust = 0.75+cos(phi)/2.0;
 
-	double xp = taskoffset + box_size*(n->w + xadjust);
-	double yp = 4*fsize    + box_size*(n->h + 0.5);
+	double xp = taskoffset + box_size*(w + xadjust);
+	double yp = 4*fsize    + box_size*(h + 0.5);
 	double xyr = box_size * PS_pert_size/2.0;
 
-	*x1 = (int) (xp - xyr);
-	*x2 = (int) (xp + xyr);
-	*y1 = (int) (yp - xyr);
-	*y2 = (int) (yp + xyr);
+	*x1 = static_cast<int> (xp - xyr);
+	*x2 = static_cast<int> (xp + xyr);
+	*yy1 = static_cast<int> (yp - xyr);
+	*yy2 = static_cast<int> (yp + xyr);
 }
 
 // ---------------------------------------------------------------------------
 
-static void i_PS_dag(ostream& os, const RVector<TTdag> &dag, int fsize) {
+static void i_PS_dag(ostream& os, const RVector<TG> &dag, int fsize) {
 	MAP(indx, dag.size()) {		// for each dag
-		double min_PS   = (double)min(PSheight,PSwidth);
+		double min_PS   = static_cast<double> (min(PSheight,PSwidth));
 		double taskoffset = indx * (min_PS / dag.size());
 
-		int	x1, y1;
-		x1 = (int)taskoffset;
-		y1 = 2*fsize;
-		os	<< "newpath " << PS_x_out(x1) << " " << PS_y_out(y1) << " moveto "
+		int	x1, yy1;
+		x1 = static_cast<int> (taskoffset);
+		yy1 = 2*fsize;
+		os	<< "newpath " << PS_x_out(x1) << " " << PS_y_out(yy1) << " moveto "
 			<< "(TASK_GRAPH " << indx << ") show\n";
-		y1 += fsize;
-		os	<< "newpath " << PS_x_out(x1) << " " << PS_y_out(y1) << " moveto "
+		yy1 += fsize;
+		os	<< "newpath " << PS_x_out(x1) << " " << PS_y_out(yy1) << " moveto "
 			<< "(  Period= " << dag[indx].period() << ") show\n";
-		y1 += fsize;
-		os	<< "newpath " << PS_x_out(x1) << " " << PS_y_out(y1) << " moveto "
+		yy1 += fsize;
+		os	<< "newpath " << PS_x_out(x1) << " " << PS_y_out(yy1) << " moveto "
 			<< "(  In/Out Degree Limits= " <<
 				dag[indx].in_deg() << " / " << dag[indx].out_deg() << ") show\n";
 	}
@@ -191,58 +197,58 @@ static void i_PS_dag(ostream& os, const RVector<TTdag> &dag, int fsize) {
 
 // ---------------------------------------------------------------------------
 
-static void i_PS_node(ostream& os, const RVector<TTdag> &dag, int fmaxw,
+static void i_PS_node(ostream& os, const RVector<TG> &dag, int fmaxw,
 int fmaxh, int fsize) {
 	int	numx = dag.size();
 	RASSERT(numx > 0);
 
 	MAP(indx, dag.size()) {
-		DAG_FOREACH_NODE(TTnode, n, &dag[indx])
-			int	x1,x2,y1,y2;
-			i_PS_locnode(n, fmaxw, fmaxh, fsize, indx, numx,
-						 &x1, &x2, &y1, &y2);
-			int y1bump = y1 + (int)(0.75*(y2-y1));
+		MAP (x, dag[indx].size_vertex()) {
+			int	x1,x2,yy1,yy2;
+			i_PS_locnode(fmaxw, fmaxh, fsize, indx, numx,
+						 &x1, &x2, &yy1, &yy2, dag[indx][x].h, dag[indx][x].w);
+			int y1bump = yy1 + static_cast<int> (0.75*(yy2-yy1));
 
 			// flip y-coords
 			// not best way to do it
 			os
 			<< "newpath "
-			<< PS_x_out(x1) << " " << PS_y_out(y1) << " moveto "
-			<< PS_x_out(x1) << " " << PS_y_out(y2) << " lineto stroke\n"
+			<< PS_x_out(x1) << " " << PS_y_out(yy1) << " moveto "
+			<< PS_x_out(x1) << " " << PS_y_out(yy2) << " lineto stroke\n"
 			<< "newpath "
-			<< PS_x_out(x1) << " " << PS_y_out(y2) << " moveto "
-			<< PS_x_out(x2) << " " << PS_y_out(y2) << " lineto stroke\n"
+			<< PS_x_out(x1) << " " << PS_y_out(yy2) << " moveto "
+			<< PS_x_out(x2) << " " << PS_y_out(yy2) << " lineto stroke\n"
 			<< "newpath "
-			<< PS_x_out(x2) << " " << PS_y_out(y2) << " moveto "
-			<< PS_x_out(x2) << " " << PS_y_out(y1) << " lineto stroke\n"
+			<< PS_x_out(x2) << " " << PS_y_out(yy2) << " moveto "
+			<< PS_x_out(x2) << " " << PS_y_out(yy1) << " lineto stroke\n"
 			<< "newpath "
-			<< PS_x_out(x2) << " " << PS_y_out(y1) << " moveto "
-			<< PS_x_out(x1) << " " << PS_y_out(y1) << " lineto stroke\n";
+			<< PS_x_out(x2) << " " << PS_y_out(yy1) << " moveto "
+			<< PS_x_out(x1) << " " << PS_y_out(yy1) << " lineto stroke\n";
 			// label
 			os	<< "newpath "
 			<< PS_x_out(x1) << " " << PS_y_out(y1bump) << " moveto "
-									<< "(" << n->name << ") show\n";
-		DAG_ENDEACH_NODE
+									<< "(" << dag[indx][x].name << ") show\n";
+		}
 	}
 }
 
 /*===========================================================================*/
-static void i_PS_arc(ostream& os, const RVector<TTdag> &dag, int fmaxw,
+static void i_PS_arc(ostream& os, const RVector<TG> &dag, int fmaxw,
 int fmaxh, int fsize) {
 	int	numx = dag.size();
 	RASSERT(numx > 0);
 
 	MAP(indx, dag.size()) {
-		DAG_FOREACH_ARC(TTarc, arc, &dag[indx])
-			TTnode *n1 = dag[indx].FromNode(arc);
-			TTnode *n2 = dag[indx].ToNode(arc);
+		MAP (x, dag[indx].size_edge()) {
+			long n1 = dag[indx].edge(x)->from();
+			long n2 = dag[indx].edge(x)->to();
 
 			int	x11,x12,y11,y12;
 			int	x21,x22,y21,y22;
-			i_PS_locnode(n1, fmaxw, fmaxh, fsize, indx, numx,
-						 &x11, &x12, &y11, &y12);
-			i_PS_locnode(n2, fmaxw, fmaxh, fsize, indx, numx,
-						 &x21, &x22, &y21, &y22);
+			i_PS_locnode(fmaxw, fmaxh, fsize, indx, numx,
+						 &x11, &x12, &y11, &y12, dag[indx][n1].h, dag[indx][n1].w);
+			i_PS_locnode(fmaxw, fmaxh, fsize, indx, numx,
+						 &x21, &x22, &y21, &y22, dag[indx][n2].h, dag[indx][n2].w);
 
 			int mx1 = (x11+x12)/2;
 			int my1 = y12;
@@ -258,7 +264,7 @@ int fmaxh, int fsize) {
 			double deltax = (mx2-mx1);
 			double deltay = (my2-my1);
 
-			RASSERT((deltax*deltax + deltay*deltay) > 0.0);
+			RASSERT((deltax*deltax + deltay*deltay) >= 0.0);
 			double per = arrow_len / sqrt(deltax*deltax + deltay*deltay);
 			double dax = deltax * per;
 			double day = deltay * per;
@@ -267,43 +273,47 @@ int fmaxh, int fsize) {
 
 			double daax = dax * arrow_fan;
 			double daay = day * arrow_fan;
-			int a1x = (int)(xline-daay);
-			int a1y = (int)(yline+daax);
+			int a1x = static_cast<int> (xline-daay);
+			int a1y = static_cast<int> (yline+daax);
 			os << "newpath "
 				<< PS_x_out(mx2) << " " << PS_y_out(my2) << " moveto "
 				<< PS_x_out(a1x) << " " << PS_y_out(a1y) << " lineto stroke\n";
 
-			a1x = (int)(xline+daay);
-			a1y = (int)(yline-daax);
+			a1x = static_cast<int> (xline+daay);
+			a1y = static_cast<int> (yline-daax);
 			os << "newpath "
 				<< PS_x_out(mx2) << " " << PS_y_out(my2) << " moveto "
 				<< PS_x_out(a1x) << " " << PS_y_out(a1y) << " lineto stroke\n";
-		DAG_ENDEACH_ARC
+		}
 	}
 }
 
 // ---------------------------------------------------------------------------
 
-static void i_PS_deadline(ostream& os, const RVector<TTdag> &dag, int fmaxw,
+static void i_PS_deadline(ostream& os, const RVector<TG> &dag, int fmaxw,
 int fmaxh, int fsize) {
 	int	numx = dag.size();
 	RASSERT(numx > 0);
 
 	MAP(indx, dag.size()) {
-		DAG_FOREACH_NODE(TTnode, n, &dag[indx])
-			if( n->deadline <= 0 ) continue;
+		MAP(x, dag[indx].size_vertex()) {
+			if( dag[indx][x].deadline <= 0 ) continue;
 
-			int	x1,x2,y1,y2;
-			i_PS_locnode(n, fmaxw, fmaxh, fsize, indx, numx,
-						 &x1, &x2, &y1, &y2);
-			int y1bump = y2 + (int)(0.75*(y2-y1));
+			int	x1,x2,yy1,yy2;
+			i_PS_locnode(fmaxw, fmaxh, fsize, indx, numx,
+						 &x1, &x2, &yy1, &yy2, dag[indx][x].h, dag[indx][x].w);
+			int y1bump = yy2 + static_cast<int> (0.75*(yy2-yy1));
 
 			// label
 			os	<< "newpath "
 					<< PS_x_out(x1) << " " << PS_y_out(y1bump) << " moveto "
-							<< "(" << "d=" << n->deadline << ") show\n";
-		DAG_ENDEACH_NODE
+							<< "(" << "d=" << dag[indx][x].deadline << ") show\n";
+		}
 	}
 }
+
+
+
+
 
 

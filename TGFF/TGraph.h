@@ -1,4 +1,4 @@
-// Copyright 2000 by David Rhodes and Robert Dick.
+// Copyright 2000 by Keith Vallerio, David Rhodes, and Robert Dick.
 // All rights reserved.
 
 #ifndef T_GRAPH_H_
@@ -6,23 +6,22 @@
 
 /*###########################################################################*/
 #include "RVector.h"
-#include "TTdag.h"
+#include "TG.h"
 #include "RString.h"
 
-class ostream;
+#include <iosfwd>
 
 /*###########################################################################*/
 class TGraph {
 public:
 	TGraph(int offset);
-	void print_to(ostream &os) const;
-	void print_to_ps(ostream &os) const;
-	double h_period() const {return h_period_;}
-	friend ostream &operator<<(ostream &os, /**/ const TGraph &tg)
-	  {tg.print_to(os); return os;}
+	void print_to(std::ostream & os) const;
+	void print_to_vcg(std::ostream & os) const;
+	void print_to_ps(std::ostream & os, const std::string & filename) const;
+	double h_period() const { return h_period_; }
 
 private:
-		RVector<TTdag> dag_; 
+		rstd::RVector<TG> dag_; 
 		int tg_offset_;
 		double h_period_;
 };

@@ -1,0 +1,373 @@
+@HYPERPERIOD 900
+
+@TG_1 0 {
+	PERIOD 900
+
+	TASK t0_0	TYPE 9 
+	TASK t0_1	TYPE 10 
+	TASK t0_2	TYPE 5 
+	TASK t0_3	TYPE 16 
+	TASK t0_4	TYPE 17 
+	TASK t0_5	TYPE 17 
+	TASK t0_6	TYPE 18 
+	TASK t0_7	TYPE 6 
+	TASK t0_8	TYPE 4 
+	TASK t0_9	TYPE 1 
+	TASK t0_10	TYPE 2 
+	TASK t0_11	TYPE 7 
+	TASK t0_12	TYPE 11 
+	TASK t0_13	TYPE 2 
+	TASK t0_14	TYPE 14 
+	TASK t0_15	TYPE 9 
+	TASK t0_16	TYPE 6 
+	TASK t0_17	TYPE 6 
+	TASK t0_18	TYPE 1 
+	TASK t0_19	TYPE 5 
+	TASK t0_20	TYPE 0 
+	TASK t0_21	TYPE 6 
+	TASK t0_22	TYPE 14 
+	TASK t0_23	TYPE 3 
+	TASK t0_24	TYPE 15 
+	TASK t0_25	TYPE 10 
+	TASK t0_26	TYPE 10 
+	TASK t0_27	TYPE 15 
+	TASK t0_28	TYPE 19 
+	TASK t0_29	TYPE 10 
+	TASK t0_30	TYPE 2 
+	TASK t0_31	TYPE 2 
+	TASK t0_32	TYPE 8 
+	TASK t0_33	TYPE 18 
+	TASK t0_34	TYPE 4 
+	TASK t0_35	TYPE 14 
+	TASK t0_36	TYPE 18 
+	TASK t0_37	TYPE 4 
+	TASK t0_38	TYPE 8 
+	TASK t0_39	TYPE 12 
+	TASK t0_40	TYPE 2 
+	TASK t0_41	TYPE 13 
+	TASK t0_42	TYPE 12 
+	TASK t0_43	TYPE 19 
+	TASK t0_44	TYPE 14 
+	TASK t0_45	TYPE 5 
+	TASK t0_46	TYPE 5 
+	TASK t0_47	TYPE 17 
+	TASK t0_48	TYPE 11 
+
+	ARC a0_0 	FROM t0_0  TO  t0_1 TYPE 10
+	ARC a0_1 	FROM t0_1  TO  t0_2 TYPE 41
+	ARC a0_2 	FROM t0_0  TO  t0_3 TYPE 44
+	ARC a0_3 	FROM t0_2  TO  t0_4 TYPE 18
+	ARC a0_4 	FROM t0_3  TO  t0_5 TYPE 0
+	ARC a0_5 	FROM t0_3  TO  t0_6 TYPE 41
+	ARC a0_6 	FROM t0_1  TO  t0_7 TYPE 23
+	ARC a0_7 	FROM t0_7  TO  t0_8 TYPE 40
+	ARC a0_8 	FROM t0_7  TO  t0_9 TYPE 31
+	ARC a0_9 	FROM t0_2  TO  t0_10 TYPE 15
+	ARC a0_10 	FROM t0_6  TO  t0_10 TYPE 27
+	ARC a0_11 	FROM t0_6  TO  t0_11 TYPE 22
+	ARC a0_12 	FROM t0_4  TO  t0_11 TYPE 0
+	ARC a0_13 	FROM t0_5  TO  t0_12 TYPE 16
+	ARC a0_14 	FROM t0_10  TO  t0_13 TYPE 3
+	ARC a0_15 	FROM t0_10  TO  t0_14 TYPE 24
+	ARC a0_16 	FROM t0_11  TO  t0_15 TYPE 42
+	ARC a0_17 	FROM t0_5  TO  t0_15 TYPE 4
+	ARC a0_18 	FROM t0_15  TO  t0_16 TYPE 20
+	ARC a0_19 	FROM t0_9  TO  t0_17 TYPE 42
+	ARC a0_20 	FROM t0_14  TO  t0_18 TYPE 25
+	ARC a0_21 	FROM t0_14  TO  t0_19 TYPE 23
+	ARC a0_22 	FROM t0_19  TO  t0_20 TYPE 8
+	ARC a0_23 	FROM t0_9  TO  t0_20 TYPE 18
+	ARC a0_24 	FROM t0_17  TO  t0_21 TYPE 6
+	ARC a0_25 	FROM t0_8  TO  t0_22 TYPE 10
+	ARC a0_26 	FROM t0_8  TO  t0_23 TYPE 36
+	ARC a0_27 	FROM t0_19  TO  t0_24 TYPE 21
+	ARC a0_28 	FROM t0_24  TO  t0_25 TYPE 9
+	ARC a0_29 	FROM t0_15  TO  t0_25 TYPE 24
+	ARC a0_30 	FROM t0_13  TO  t0_26 TYPE 7
+	ARC a0_31 	FROM t0_11  TO  t0_27 TYPE 27
+	ARC a0_32 	FROM t0_17  TO  t0_27 TYPE 24
+	ARC a0_33 	FROM t0_12  TO  t0_28 TYPE 23
+	ARC a0_34 	FROM t0_24  TO  t0_29 TYPE 22
+	ARC a0_35 	FROM t0_16  TO  t0_29 TYPE 3
+	ARC a0_36 	FROM t0_21  TO  t0_30 TYPE 30
+	ARC a0_37 	FROM t0_22  TO  t0_31 TYPE 19
+	ARC a0_38 	FROM t0_16  TO  t0_32 TYPE 17
+	ARC a0_39 	FROM t0_21  TO  t0_33 TYPE 2
+	ARC a0_40 	FROM t0_20  TO  t0_34 TYPE 3
+	ARC a0_41 	FROM t0_27  TO  t0_35 TYPE 29
+	ARC a0_42 	FROM t0_13  TO  t0_36 TYPE 35
+	ARC a0_43 	FROM t0_32  TO  t0_37 TYPE 36
+	ARC a0_44 	FROM t0_36  TO  t0_38 TYPE 39
+	ARC a0_45 	FROM t0_36  TO  t0_39 TYPE 27
+	ARC a0_46 	FROM t0_26  TO  t0_40 TYPE 45
+	ARC a0_47 	FROM t0_33  TO  t0_41 TYPE 32
+	ARC a0_48 	FROM t0_4  TO  t0_41 TYPE 4
+	ARC a0_49 	FROM t0_41  TO  t0_42 TYPE 10
+	ARC a0_50 	FROM t0_35  TO  t0_43 TYPE 7
+	ARC a0_51 	FROM t0_20  TO  t0_43 TYPE 41
+	ARC a0_52 	FROM t0_34  TO  t0_44 TYPE 45
+	ARC a0_53 	FROM t0_34  TO  t0_45 TYPE 36
+	ARC a0_54 	FROM t0_39  TO  t0_46 TYPE 14
+	ARC a0_55 	FROM t0_18  TO  t0_46 TYPE 19
+	ARC a0_56 	FROM t0_26  TO  t0_47 TYPE 27
+	ARC a0_57 	FROM t0_23  TO  t0_47 TYPE 5
+	ARC a0_58 	FROM t0_27  TO  t0_48 TYPE 26
+	ARC a0_59 	FROM t0_12  TO  t0_48 TYPE 38
+
+	SOFT_DEADLINE d0_0 ON t_25 AT 800
+	SOFT_DEADLINE d0_1 ON t_28 AT 500
+	SOFT_DEADLINE d0_2 ON t_29 AT 800
+	SOFT_DEADLINE d0_3 ON t_30 AT 700
+	SOFT_DEADLINE d0_4 ON t_31 AT 600
+	SOFT_DEADLINE d0_5 ON t_37 AT 900
+	SOFT_DEADLINE d0_6 ON t_38 AT 700
+	SOFT_DEADLINE d0_7 ON t_40 AT 700
+	SOFT_DEADLINE d0_8 ON t_42 AT 900
+	SOFT_DEADLINE d0_9 ON t_43 AT 800
+	SOFT_DEADLINE d0_10 ON t_44 AT 900
+	SOFT_DEADLINE d0_11 ON t_45 AT 900
+	SOFT_DEADLINE d0_12 ON t_46 AT 800
+	SOFT_DEADLINE d0_13 ON t_47 AT 700
+	SOFT_DEADLINE d0_14 ON t_48 AT 700
+}
+
+
+
+
+@Processor 0 {
+# price
+  5
+
+#------------------------------------------------------------------------------
+# type version exec_time  code
+  0    0       39.0475    3.90475
+  1    0       55.5008    5.55008
+  2    0       36.0398    3.60398
+  3    0       39.8449    3.98449
+  4    0       36.0085    3.60085
+  5    0       45.0727    4.50727
+  6    0       54.3789    5.43789
+  7    0       37.5227    3.75227
+  8    0       49.5187    4.95187
+  9    0       57.3709    5.73709
+  10   0       43.5718    4.35718
+  11   0       61.1395    6.11395
+  12   0       60.5639    6.05639
+  13   0       34.8636    3.48636
+  14   0       33.0747    3.30747
+  15   0       56.8256    5.68256
+  16   0       48.8306    4.88306
+  17   0       50.7526    5.07526
+  18   0       58.459     5.8459
+  19   0       39.8739    3.98739
+}
+
+
+@Processor 1 {
+# price
+  5
+
+#------------------------------------------------------------------------------
+# type version exec_time  code
+  0    0       33.323     3.3323
+  1    0       45.6143    4.56143
+  2    0       31.6195    3.16195
+  3    0       33.8129    3.38129
+  4    0       31.6033    3.16033
+  5    0       37.2757    3.72757
+  6    0       44.4926    4.44926
+  7    0       32.4266    3.24266
+  8    0       40.4523    4.04523
+  9    0       47.6865    4.76865
+  10   0       36.245     3.6245
+  11   0       52.6806    5.26806
+  12   0       51.8795    5.18795
+  13   0       31.0411    3.10411
+  14   0       30.3232    3.03232
+  15   0       47.0538    4.70538
+  16   0       39.9504    3.99504
+  17   0       41.371     4.1371
+  18   0       49.0276    4.90276
+  19   0       33.831     3.3831
+}
+
+
+@Processor 2 {
+# price
+  5
+
+#------------------------------------------------------------------------------
+# type version exec_time  code
+  0    0       35.1149    3.51149
+  1    0       49.274     4.9274
+  2    0       32.9286    3.29286
+  3    0       35.7187    3.57187
+  4    0       32.9069    3.29069
+  5    0       39.835     3.9835
+  6    0       48.0255    4.80255
+  7    0       33.9859    3.39859
+  8    0       43.4815    4.34815
+  9    0       51.5098    5.15098
+  10   0       38.6302    3.86302
+  11   0       56.1398    5.61398
+  12   0       55.4221    5.54221
+  13   0       32.1289    3.21289
+  14   0       31.0145    3.10145
+  15   0       50.8512    5.08512
+  16   0       42.9107    4.29107
+  17   0       44.5223    4.45223
+  18   0       52.8315    5.28315
+  19   0       35.7408    3.57408
+}
+
+
+@Processor 3 {
+# price
+  5
+
+#------------------------------------------------------------------------------
+# type version exec_time  code
+  0    0       49.5454    4.95454
+  1    0       64.2656    6.42656
+  2    0       44.9825    4.49825
+  3    0       50.6972    5.06972
+  4    0       44.9332    4.49332
+  5    0       56.6863    5.66863
+  6    0       63.5523    6.35523
+  7    0       47.2713    4.72713
+  8    0       60.3083    6.03083
+  9    0       65.4177    6.54177
+  10   0       55.1994    5.51994
+  11   0       67.5553    6.75553
+  12   0       67.2487    6.72487
+  13   0       43.0933    4.30933
+  14   0       40.0274    4.00274
+  15   0       65.087     6.5087
+  16   0       59.8129    5.98129
+  17   0       61.1549    6.11549
+  18   0       66.0634    6.60634
+  19   0       50.7378    5.07378
+}
+
+
+
+@BUS 0 {
+#  price          
+   5              
+
+#------------------------------------------------------------------------------
+# type  transfer_time  
+  0     48.8591        
+  1     47.4322        
+  2     44.4722        
+  3     67.19          
+  4     31.1617        
+  5     48.5905        
+  6     31.4059        
+  7     49.2837        
+  8     57.9038        
+  9     31.3118        
+  10    52.8529        
+  11    53.9596        
+  12    38.2552        
+  13    63.466         
+  14    49.7124        
+  15    34.8824        
+  16    34.5833        
+  17    62.8729        
+  18    63.543         
+  19    38.2502        
+  20    65.7225        
+  21    40.3073        
+  22    61.3043        
+  23    54.6837        
+  24    41.3622        
+  25    54.2479        
+  26    31.5181        
+  27    45.4552        
+  28    44.6371        
+  29    34.9778        
+  30    58.9121        
+  31    39.7029        
+  32    38.468         
+  33    33.567         
+  34    41.5792        
+  35    30.1373        
+  36    56.374         
+  37    39.3321        
+  38    36.9511        
+  39    42.6776        
+  40    50.4804        
+  41    46.8257        
+  42    53.9914        
+  43    55.7319        
+  44    37.7169        
+  45    65.5115        
+  46    43.7001        
+  47    32.0768        
+  48    57.5419        
+  49    63.1107        
+}
+
+
+@BUS 1 {
+#  price          
+   3              
+
+#------------------------------------------------------------------------------
+# type  transfer_time  
+  0     41.9531        
+  1     48.5893        
+  2     33.4384        
+  3     34.2468        
+  4     51.2027        
+  5     51.3571        
+  6     30.3827        
+  7     43.3982        
+  8     60.9097        
+  9     36.0322        
+  10    34.7446        
+  11    45.3479        
+  12    31.7221        
+  13    49.6842        
+  14    52.0635        
+  15    44.769         
+  16    37.7183        
+  17    54.7523        
+  18    58.4432        
+  19    33.1266        
+  20    48.2143        
+  21    31.2946        
+  22    45.9168        
+  23    36.4521        
+  24    61.6448        
+  25    49.4966        
+  26    37.113         
+  27    40.1642        
+  28    38.9454        
+  29    41.6213        
+  30    42.1084        
+  31    42.4186        
+  32    42.5145        
+  33    34.418         
+  34    33.4178        
+  35    32.4243        
+  36    63.7925        
+  37    50.381         
+  38    51.903         
+  39    46.4714        
+  40    35.0566        
+  41    41.8399        
+  42    30.1513        
+  43    31.7449        
+  44    57.3263        
+  45    61.2321        
+  46    44.9932        
+  47    32.083         
+  48    37.9489        
+  49    62.4774        
+}
+
+
+
+ 

@@ -1,4 +1,4 @@
-// Copyright 2000 by David Rhodes and Robert Dick.
+// Copyright 2000 by Keith Vallerio, David Rhodes, and Robert Dick.
 // All rights reserved.
 
-#define VERSION "2.0"
+#define VERSION "3.2"

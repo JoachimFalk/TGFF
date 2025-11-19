@@ -1,40 +1,38 @@
-// Copyright 2000 by David Rhodes and Robert Dick.
+// Copyright 2000 by Keith Vallerio, David Rhodes, and Robert Dick.
 // All rights reserved.
 
 #ifndef D_BASE_H_
 #define D_BASE_H_
 
 /*###########################################################################*/
-class ostream;
-#include <cstddef>
 #include "RString.h"
+#include "RecVector.h"
 #include "RVector.h"
+
+//#include <cstddef>
+//#include <iosfwd>
+#include <string>
 
 /*###########################################################################*/
 class DBase {
 public:
 	DBase(int table_offset, int type_cnt);
-	void print_to(ostream &os) const;
-	void trans_print_to(ostream &os) const;
-	friend ostream &operator<<(ostream &os, /**/ const DBase &db)
-	  {db.print_to(os); return os;}
+	void print_to(std::ostream & os, const std::string & table_label) const;
+	void trans_print_to(std::ostream &os, const std::string & table_label)const;
 
-	static double flat_merge(double alpha, double a, double b);
 private:
-
 		int type_cnt_;
 		int table_offset_;
 
 // PE, attribute
-		RVector2<double> table_;
+		rstd::RecVector2<double> table_;
 
 // PE, type, attribute, different implementations
-		RVector3<RVector<double> > table_type_;
+		rstd::RecVector3<rstd::RVector<double> > table_type_;
+		const rstd::RVector<std::string> & table_name_;
+		const rstd::RVector<std::string> & type_name_;
 
-		const RVector<RString> &table_name_;
-		const RVector<RString> &type_name_;
-
-		size_t f_width_;
+		std::size_t f_width_;
 };
 
 /*###########################################################################*/

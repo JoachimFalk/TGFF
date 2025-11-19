@@ -1,0 +1,26 @@
+tg_label TG_1
+tg_cnt 1
+task_degree 2 2
+task_cnt 50 1
+
+table_label Processor
+table_cnt 4
+
+table_attrib price 5 2 0.5 1
+#--first attribute time
+type_attrib exec_time 50 20 1, code 5 2 1
+#--next attribute code
+#type_attrib code 5 2 1
+prob_hard_deadline 0.0
+
+eps_write
+tg_write
+pe_write
+
+table_label BUS
+table_cnt 2
+table_attrib price 5 2 0.5 1.0
+type_attrib transfer_time 50 20
+
+trans_write
+

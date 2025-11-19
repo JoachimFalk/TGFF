@@ -5,8 +5,8 @@
 CC := g++
 TO := -o
 
-C_OPTS := -Wall -W -Wpointer-arith -Wno-unused -Woverloaded-virtual \
-  -Wno-parentheses -fno-gnu-keywords
+C_OPTS := -O0 -ffor-scope -ftemplate-depth-50 \
+  -DROB_DEBUG -ggdb -O0 -pedantic -I.
 
 L_OPTS := -lstdc++ -lm
 
@@ -35,38 +35,53 @@ LINK := $(CC) $(OPTS) $(L_OPTS)
 	@echo "***** Depending -> $@"
 	@sh -ec '$(DEPENDS) $< | $(SED_DEPEND) > $@'
 
-tgff: ArgPack.o DBase.o listman.o main.o PGraph.o psprint.o RGen.o RMath.o RStd.o RString.o TGraph.o TTdag.o
+tgff: ArgPack.o DBase.o Epsilon.o Graph.o Interface.o main.o PGraph.o psprint.o RGen.o RMath.o RStd.o RString.o TG.o TGraph.o
 	$(REPORT)
 	@echo "***** Linking -> $@"
 	@$(LINK) $(TO) $@ $(filter %.o,$^)
 	@echo
 
-ArgPack.o: ArgPack.cc RVector.h RStd.h RPair.h RPair.cct RVector.cct \
- ArgPack.h RAlgo.h RAlgo.cct RString.h version.h
-DBase.o: DBase.cc DBase.h RString.h RVector.h RStd.h RPair.h RPair.cct \
- RVector.cct ArgPack.h RAlgo.h RAlgo.cct version.h RGen.h Epsilon.h \
- Epsilon.cct RMath.h RMath.cct
-PGraph.o: PGraph.cc PGraph.h RVector.h RStd.h RPair.h RPair.cct \
- RVector.cct TTdag.h RString.h dagman.h listman.h ArgPack.h RAlgo.h \
- RAlgo.cct version.h RGen.h RMath.h RMath.cct
-RGen.o: RGen.cc RGen.h RVector.h RStd.h RPair.h RPair.cct RVector.cct \
- Epsilon.h Epsilon.cct
-RMath.o: RMath.cc RPair.h RStd.h RPair.cct Epsilon.h Epsilon.cct \
- RAlgo.h RAlgo.cct RMath.h RVector.h RVector.cct RGen.h RMath.cct
-RStd.o: RStd.cc RStd.h
-RString.o: RString.cc RStd.h RString.h RVector.h RPair.h RPair.cct \
- RVector.cct RAlgo.h RAlgo.cct
-TGraph.o: TGraph.cc RMath.h RVector.h RStd.h RPair.h RPair.cct \
- RVector.cct RGen.h RMath.cct TGraph.h TTdag.h RString.h dagman.h \
- listman.h ArgPack.h RAlgo.h RAlgo.cct version.h
-TTdag.o: TTdag.cc TTdag.h RString.h RVector.h RStd.h RPair.h RPair.cct \
- RVector.cct dagman.h listman.h RMath.h RGen.h RMath.cct Epsilon.h \
- Epsilon.cct ArgPack.h RAlgo.h RAlgo.cct version.h
-listman.o: listman.cc listman.h RStd.h
-main.o: main.cc RMath.h RVector.h RStd.h RPair.h RPair.cct RVector.cct \
- RGen.h RMath.cct ArgPack.h RAlgo.h RAlgo.cct RString.h version.h \
- TGraph.h TTdag.h dagman.h listman.h PGraph.h DBase.h
-psprint.o: psprint.cc RStd.h ArgPack.h RAlgo.h RPair.h RPair.cct \
- RAlgo.cct RString.h RVector.h RVector.cct version.h TGraph.h TTdag.h \
- dagman.h listman.h PGraph.h
+ArgPack.o: ArgPack.cc RMath.h RVector.h RStd.h RStd.cct Interface.h \
+  RFunctional.h Interface.cct RVector.cct Epsilon.h Epsilon.cct RMath.cct \
+  RPair.h RPair.cct RecVector.h FVector.h RAlgo.h RAlgo.cct FVector.cct \
+  RecVector.cct ArgPack.h PGraph.h TG.h RString.h RString.cct Graph.h \
+  Graph.cct TGraph.h RGen.h HolderPtr.h HolderPtr.cct DBase.h
+DBase.o: DBase.cc DBase.h RString.h RFunctional.h RString.cct RecVector.h \
+  Interface.h RStd.h RStd.cct Interface.cct RVector.h RVector.cct \
+  FVector.h RAlgo.h RAlgo.cct FVector.cct RecVector.cct ArgPack.h RGen.h \
+  HolderPtr.h HolderPtr.cct Epsilon.h Epsilon.cct RMath.h RMath.cct
+Epsilon.o: Epsilon.cc Epsilon.h RFunctional.h Interface.h RStd.h RStd.cct \
+  Interface.cct Epsilon.cct
+Graph.o: Graph.cc Graph.h RStd.h RStd.cct RVector.h Interface.h \
+  RFunctional.h Interface.cct RVector.cct Graph.cct Epsilon.h Epsilon.cct
+Interface.o: Interface.cc Interface.h RStd.h RStd.cct RFunctional.h \
+  Interface.cct
+PGraph.o: PGraph.cc PGraph.h RVector.h RStd.h RStd.cct Interface.h \
+  RFunctional.h Interface.cct RVector.cct TG.h RString.h RString.cct \
+  Graph.h Graph.cct ArgPack.h RGen.h HolderPtr.h HolderPtr.cct RMath.h \
+  Epsilon.h Epsilon.cct RMath.cct
+RGen.o: RGen.cc RGen.h HolderPtr.h Interface.h RStd.h RStd.cct \
+  RFunctional.h Interface.cct HolderPtr.cct RVector.h RVector.cct RMath.h \
+  Epsilon.h Epsilon.cct RMath.cct RGenData.h
+RMath.o: RMath.cc RMath.h RVector.h RStd.h RStd.cct Interface.h \
+  RFunctional.h Interface.cct RVector.cct Epsilon.h Epsilon.cct RMath.cct \
+  RAlgo.h RAlgo.cct RGen.h HolderPtr.h HolderPtr.cct RString.h \
+  RString.cct
+RStd.o: RStd.cc RStd.h RStd.cct
+RString.o: RString.cc RString.h RFunctional.h RString.cct RVector.h \
+  RStd.h RStd.cct Interface.h Interface.cct RVector.cct RMath.h Epsilon.h \
+  Epsilon.cct RMath.cct
+TG.o: TG.cc TG.h RString.h RFunctional.h RString.cct RVector.h RStd.h \
+  RStd.cct Interface.h Interface.cct RVector.cct Graph.h Graph.cct \
+  RMath.h Epsilon.h Epsilon.cct RMath.cct RGen.h HolderPtr.h \
+  HolderPtr.cct ArgPack.h
+TGraph.o: TGraph.cc RMath.h RVector.h RStd.h RStd.cct Interface.h \
+  RFunctional.h Interface.cct RVector.cct Epsilon.h Epsilon.cct RMath.cct \
+  TGraph.h TG.h RString.h RString.cct Graph.h Graph.cct ArgPack.h RGen.h \
+  HolderPtr.h HolderPtr.cct RAlgo.h RAlgo.cct
+main.o: main.cc ArgPack.h RVector.h RStd.h RStd.cct Interface.h \
+  RFunctional.h Interface.cct RVector.cct
+psprint.o: psprint.cc RStd.h RStd.cct ArgPack.h RVector.h Interface.h \
+  RFunctional.h Interface.cct RVector.cct TGraph.h TG.h RString.h \
+  RString.cct Graph.h Graph.cct PGraph.h
 

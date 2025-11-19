@@ -1,13 +1,24 @@
-// Copyright 2000 by David Rhodes and Robert Dick.
+// Copyright 2000 by Keith Vallerio, David Rhodes, and Robert Dick.
 // All rights reserved.
 
+// Warning: This code uses 'new' in a non-exception-safe manner
+//			(e.g. causing core dumps in low memory conditions).
+//			However, this is suitable for a non-memory intensive
+//			application.
+//
+
 #include <cmath>
-#include <iostream.h>
+#include <iostream>
 
 #include "PGraph.h"
 #include "ArgPack.h"
 #include "RGen.h"
 #include "RMath.h"
+#include "float.h"
+#include "RStd.h"
+
+using namespace std;
+using namespace rstd;
 
 // --------------------------------------------------
 void ResourceUse::print_to(ostream &os) const
@@ -75,11 +86,11 @@ ResourceUse *NextToStart(double t, RVector<ResourceUse>& ruv)
 // --------------------------------------------------
 class Dpair {
 public:
-	Dpair(double s, double room) {start_at = s; space = room;};
+	Dpair(double s, double room) : start_at(s), space(room) {};
 	double start_at, space;
 };
 // --------------------------------------------------
-double com_possible(RString aname, double t1, double t2,
+double com_possible(string aname, double t1, double t2,
 					RVector<ResourceInstance> &coms,
 					RVector<Resource> &com_types,
 					double arc_fill_factor)
@@ -137,7 +148,7 @@ double com_possible(RString aname, double t1, double t2,
 
 	// find com which supports largest COM data on ARC (if any)
 
-	int		select = -1;
+	int		selct = -1;
 	double	max_arc_data_size = 0.0;
 	MAP(x,dpair.size())
 	{
@@ -147,39 +158,39 @@ double com_possible(RString aname, double t1, double t2,
 		if( arc_data_size > max_arc_data_size )
 		{
 			max_arc_data_size = arc_data_size;
-			select = x;
+			selct = x;
 		}
 	}
 
-	if( select >= 0)		// YEAH, we have one!
+	if( selct >= 0)		// YEAH, we have one!
 	{
-		double space = arc_fill_factor * dpair[select].space;
+		double space = arc_fill_factor * dpair[selct].space;
 		if( space < 1.0 )
 		{	// arc must be at least 1 com unitsize
 			return 0.0;
 		}
-		double end = dpair[select].start_at + space;
-		ResourceUse ru = ResourceUse(aname, dpair[select].start_at, end);
-		coms[select].ru_.push_back(ru);
+		double end = dpair[selct].start_at + space;
+		ResourceUse ru = ResourceUse(aname, dpair[selct].start_at, end);
+		coms[selct].ru_.push_back(ru);
 	}
 
 	return max_arc_data_size;
 }
 // --------------------------------------------------
 static
-bool out_arc_ok(TTdag& dag, TTnode *node)
+bool out_arc_ok(TG& dag, long node)
 {
 	if( dag.out_deg() >= 0 )
-		return (dag.NumOutArcs(node) < dag.out_deg());
+		return (dag.vertex(node)->size_out() < dag.out_deg());
 
 	return true;	// no limit
 }
 // --------------------------------------------------
 static
-bool in_arc_ok(TTdag& dag, TTnode *node)
+bool in_arc_ok(TG& dag, long node)
 {
 	if( dag.in_deg() >= 0 )
-		return (dag.NumInArcs(node) < dag.in_deg());
+		return (dag.vertex(node)->size_in() < dag.in_deg());
 
 	return true;	// no limit
 }
@@ -196,18 +207,23 @@ PGraph::PGraph( ostream &eps_out,
 				int    num_pe_soln,
 				int    num_com_types,	/* COM STUFF */
 				int    num_com_soln,
-				double arc_fill_factor )
+				double arc_fill_factor)
 	:	pe_(num_pe_types),
+		pe_soln_(),
 		com_(num_com_types),
-		dag_(num_task_graphs)
+		com_soln_(),
+		arc_data_size_(0),
+		dag_(num_task_graphs),
+		cost_of_soln_(0.0),
+		h_period_(0.0)
 {
-	RGen::gen.set_seed(ArgPack::seed_);		// only "ArgPack" thing we use
+	RGen::gen().set_seed(ArgPack::ap().seed);
 
 	// create PE types
 	MAP(x,pe_.size())
 	{
-		pe_[x].name_ = "PE " + RString(x);
-		double cost = RGen::gen.flat_range_d( 50.0, 150.0);
+		pe_[x].name_ = string("PE ") + to_string(x);
+		double cost = RGen::gen().flat_range_d( 50.0, 150.0);
 		pe_[x].attrib_.push_back(ResourceAttrib("cost",cost));
 		pe_[x].attrib_.push_back(ResourceAttrib("n_interrupts",0));
 		pe_[x].attrib_.push_back(ResourceAttrib("interrupt_time",0));
@@ -216,8 +232,8 @@ PGraph::PGraph( ostream &eps_out,
 	// create COM types
 	MAP(x,com_.size())
 	{
-		com_[x].name_ = "COM " + RString(x);
-		double cost = RGen::gen.flat_range_d( 50.0, 150.0);
+		com_[x].name_ = string("COM ") + to_string(x);
+		double cost = RGen::gen().flat_range_d( 50.0, 150.0);
 		com_[x].attrib_.push_back(ResourceAttrib("cost",cost));
 		com_[x].attrib_.push_back(ResourceAttrib("n_interrupts",0));
 		com_[x].attrib_.push_back(ResourceAttrib("interrupt_time",0));
@@ -232,20 +248,18 @@ PGraph::PGraph( ostream &eps_out,
 
 	MAP(x,dag_.size())
 	{
-		dag_[x].init(x, ArgPack::vertex_in_deg_,
-						ArgPack::vertex_out_deg_, h_period_);
+		dag_[x].init(x, ArgPack::ap().vertex_in_deg,
+						ArgPack::ap().vertex_out_deg, h_period_);
 	}
 
 	// CREATE SOLUTION
-	cost_of_soln_ = 0.0;
 	int tot_task_types = 0;
-	SubListman	all_tasks;
 
 	for(int k=0; k < num_pe_soln; k++ )		// create tasks first
 	{
 		// pick resource for instance
-		unsigned pe_indx = RGen::gen.flat_range_l(0,num_pe_types);
-		ResourceInstance ri = ResourceInstance("PEins-" + RString(k),
+		unsigned pe_indx = RGen::gen().flat_range_l(0,num_pe_types);
+		ResourceInstance ri = ResourceInstance(string("PEins-") + to_string(k),
 									pe_indx, h_period_);
 		pe_soln_.push_back(ri);
 
@@ -257,7 +271,7 @@ PGraph::PGraph( ostream &eps_out,
 
 		while( so_far < h_period_ )
 		{
-			double y = RGen::gen.flat_range_d(-1.0,1.0);
+			double y = RGen::gen().flat_range_d(-1.0,1.0);
 			double t = avg_task_time + y * mul_task_time;	// gen task time
 			if( task_round != 0.0 )
 				t = interval_round(t,task_round);			// round it
@@ -265,17 +279,16 @@ PGraph::PGraph( ostream &eps_out,
 			t = min( t, h_period_ - so_far );				// clip it
 
 			// randomly assign to a task-graph..
-			int wdag = RGen::gen.flat_range_l(0, num_task_graphs);
+			int wdag = RGen::gen().flat_range_l(0, num_task_graphs);
 
-			RString	task_name = "t" + RString(wdag) + "_" + RString(tot_task_types);
+			string	task_name = string("t") + to_string(wdag) + "_" +
+				to_string(tot_task_types);
 			ResourceUse ru = ResourceUse(task_name,so_far,t+so_far);
 			pe_soln_.back().ru_.push_back(ru);
 
-			TTnode *node = new TTnode(tot_task_types,tot_task_types,
-									  pe_soln_.size() - 1,
-									  pe_soln_.back().ru_.size() - 1 );
-			dag_[wdag].AddNode( node );
-			all_tasks.InsertBefore( 0, node );
+			dag_[wdag].add_vertex (TGnode(tot_task_types,tot_task_types,
+									  	  pe_soln_.size() - 1,
+									  	  pe_soln_.back().ru_.size() - 1));
 			so_far += (t + task_slack);
 			tot_task_types++;
 		}
@@ -284,7 +297,7 @@ PGraph::PGraph( ostream &eps_out,
 	// fix COM resource attribute for datarate
 	for(int k=0; k < num_com_types; k++ )
 	{
-		double dr = RGen::gen.flat_range_d(50.0,150.0);
+		double dr = RGen::gen().flat_range_d(50.0,150.0);
 		com_[k].SetAttrib("datarate",dr);
 	}
 
@@ -292,8 +305,8 @@ PGraph::PGraph( ostream &eps_out,
 	for(int k=0; k < num_com_soln; k++ )
 	{
 		// pick resource for instance
-		unsigned indx = RGen::gen.flat_range_l(0,num_com_types);
-		ResourceInstance ci = ResourceInstance("COMins-" + RString(k),
+		unsigned indx = RGen::gen().flat_range_l(0,num_com_types);
+		ResourceInstance ci = ResourceInstance(string("COMins-") + to_string(k),
 								indx, h_period_);
 		com_soln_.push_back(ci);
 
@@ -305,39 +318,41 @@ PGraph::PGraph( ostream &eps_out,
 	int arc_count = 0;
 	MAP(x,dag_.size())
 	{
-		SubListman	dag_nodes;	// make sublist of these nodes
-		DAG_FOREACH_NODE(TTnode, node, &dag_[x])
-			dag_nodes.InsertBefore(0,node);
-		DAG_ENDEACH_NODE
-		
-		LM_FOREACH(SubListObj, so1, &dag_nodes)
-			TTnode *n1 = (TTnode *) so1->data;
+		RVector<long>	dag_nodes;	// make sublist of these nodes
+		MAP (y, dag_[x].size_vertex()) {
+			dag_nodes.push_back(y);
+		}
+
+		MAP (y, dag_nodes.size()) {
+			TGnode *n1 = &dag_[x][y];
 			double n1end = TTEND(n1);
-			LM_FOREACH(SubListObj, so2, &dag_nodes)
-				TTnode *n2 = (TTnode *) so2->data;
-				if( !(out_arc_ok(dag_[x],n1) && in_arc_ok(dag_[x],n2)) )
+			MAP (z, dag_nodes.size()) {
+				TGnode *n2 = &dag_[x][z];
+				if( !(out_arc_ok(dag_[x],y) && in_arc_ok(dag_[x],z)) )
 					continue;
 				double n2beg = TTSTART(n2);
+
 				if( n2beg > n1end )
 				{	// candidate for causal arc
 					double arc_size;
 					// if there is an arc, this will be its name:
-					RString arcName = "a" + RString(x) + "_" + RString(arc_count);			
+					string arcName = string("a") + to_string(x) + "_" +
+						to_string(arc_count);
 					if( n1->ri_ == n2->ri_ )
 					{	// on same resource, since "no penalty" is assumed
 						// could make arc data as large as we want ... making
 						// it too big though could give a "clue" to the
-						// co-design tools :-) OK, so make it 20% of task
+						// co-design tools.  OK, so make it 20% of task
 						// size assuming COM type 0
 						Resource &com_type = com_[0];
 						ResourceAttrib &ra_ds = com_type.GetAttrib("datarate");
-						double arc_size = 0.2 * avg_task_time * ra_ds.value_;
+						arc_size = 0.2 * avg_task_time * ra_ds.value_;
+
 						if( arc_size >= 1.0 )
 						{
 							arc_data_size_.push_back( int(arc_size) );
 
-							TTarc *arc = new TTarc(arc_count,arc_count);
-							dag_[x].AddArc(arc,n1,n2);
+							dag_[x].add_edge(y, z, TGarc(arc_count,arc_count));
 							arc_count++;
 						}
 					}
@@ -348,55 +363,55 @@ PGraph::PGraph( ostream &eps_out,
 													  com_,
 													  arc_fill_factor)) > 0.0 )
 					{	// com_possible added the resource utilization
-						TTarc *arc = new TTarc(arc_count,arc_count);
-						dag_[x].AddArc(arc,n1,n2);
+						dag_[x].add_edge(y,z,TGarc(arc_count,arc_count));
 						arc_count++;
 						arc_data_size_.push_back( int(arc_size) );
 					}
 				}
-			LM_ENDEACH
-		LM_ENDEACH
+			}
+		}
 	}
 
 	// generate EXEC Time tables for pe_types (note: we already know solution
 	// and its time)
-	LM_FOREACH(SubListObj, so, &all_tasks)
-		TTnode *node = (TTnode *) so->data;
-		ResourceInstance&	ri = pe_soln_[ node->ri_ ];
-		ResourceUse&		ru = ri.ru_  [ node->ru_ ];
-		double	soln_runtime = ru.te_ - ru.ts_;
-		soln_runtime = TTEND(node) - TTSTART(node);
-		MAP(x,pe_.size())
-		{
-			if( ri.resource_indx_ == x )
-				pe_[x].exec_time_.push_back( soln_runtime );
-			else
-				pe_[x].exec_time_.push_back( 2.0*soln_runtime );
+	MAP (y, dag_.size()) {
+		MAP(z, dag_[y].size_vertex()) {
+			TGnode *node = &dag_[y][z];
+			ResourceInstance&	ri = pe_soln_[ node->ri_ ];
+			ResourceUse&		ru = ri.ru_  [ node->ru_ ];
+			double	soln_runtime = ru.te_ - ru.ts_;
+			soln_runtime = TTEND(node) - TTSTART(node);
+			MAP(x,pe_.size())
+			{
+				if( ri.resource_indx_ == unsigned(x) )
+					pe_[x].exec_time_.push_back( soln_runtime );
+				else
+					pe_[x].exec_time_.push_back( 2.0*soln_runtime );
+			}
 		}
-	LM_ENDEACH
+	}
 	
 	// CREATE Deadlines ... as in TGFF, put deadlines
 	// on those with no children
 	MAP(x,dag_.size())
 	{
-		DAG_FOREACH_NODE(TTnode, node, &dag_[x])
-			if( dag_[x].NumOutArcs(node) == 0 )
-				node->deadline = TTEND(node);
+		MAP(y, dag_[x].size_vertex()) {
+			if( dag_[x].vertex(y)->size_out() == 0 )
+				dag_[x][y].deadline = TTEND(&dag_[x][y]);
 				// deadline is tight, use task_slack for general loosening
-		DAG_ENDEACH_NODE
-
+		}
 		dag_[x].compute_dims();
 	}
 
 	// wrap up with EPS generation
-	print_to_ps(eps_out);
+	print_to_ps(eps_out, ArgPack::ap().eps_file_name);
 }
 
 /*===========================================================================*/
-void PGraph::print_to(ostream &os) const
-{
-	MAP(x, pe_.size())
+void PGraph::print_to(ostream &os) const {
+	MAP(x, pe_.size()) {
 		os << pe_[x];
+	}
 
 	os << "\n# Known solution cost = " << cost_of_soln_ << endl;
 	os << "# Here's the known solution with " << pe_soln_.size() << " PEs" << endl;
@@ -419,22 +434,24 @@ void PGraph::print_to(ostream &os) const
 
 	MAP(x, dag_.size()) {
 		os << "\n@TASK_GRAPH" << " " <<
-		  x << " {\n" << dag_[x];
+		  x << " {\n";
+		dag_[x].print_to(os);
 	}
 
 	os << "\n\n";
 }
 
 /*===========================================================================*/
-ResourceAttrib& Resource::GetAttrib(RString n)
+ResourceAttrib& Resource::GetAttrib(string n)
 {
 	MAP(x,attrib_.size())
 		if( attrib_[x].name_ == n ) return attrib_[x];
 
-	RASSERT(0);	// fail
+	Rabort();	// fail
+	return attrib_[0];
 }
 /*===========================================================================*/
-void Resource::SetAttrib(RString n, double v)
+void Resource::SetAttrib(string n, double v)
 {
 	MAP(x,attrib_.size())
 		if( attrib_[x].name_ == n ) 
@@ -443,5 +460,5 @@ void Resource::SetAttrib(RString n, double v)
 			return;
 		}
 
-	RASSERT(0);	// fail
+	Rabort();	// fail
 }

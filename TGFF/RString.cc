@@ -1,229 +1,167 @@
 // Copyright 2000 by Robert Dick.
 // All rights reserved.
 
-#include <cctype>
+#include "RString.h"
+#include "RVector.h"
+#include "RStd.h"
+#include "RMath.h"
+
 #include <algorithm>
 #include <functional>
-#include <strstream>
+#include <string>
 #include <cstring>
-#include "RStd.h"
-#include "RString.h"
-#include "RAlgo.h"
+#include <iostream>
+#include <cmath>
+
+namespace rstd {
+using namespace std;
 
 /*###########################################################################*/
-RString::RString(bool a) {
-	const char *buf = a ? "true" : "false";
-	insert(end(), buf, buf + strlen(buf) + 1);
+const RVector<string>
+tokenize(const string & s, const char * delim) {
+	RVector<string> result;
+
+	if (s.empty())
+		return result;
+
+	string::size_type i = s.find_first_not_of(delim);
+
+	do {
+		string::size_type next = s.find_first_of(delim, i);
+		result.push_back(string(s, i, next - i));
+		next = s.find_first_not_of(delim, next);
+		i = next;
+	} while (i < s.size());
+
+	return result;
 }
 
 /*===========================================================================*/
-RString::RString(char a) :
-	data_(1, a)
-{
-	data_.push_back('\0');
+const string first_token(const string & s, const char * delim) {
+	string::size_type start = s.find_first_not_of(delim);
+	string::size_type end = s.find_first_of(delim, start);
+
+	if (start >= s.size() || start > end)
+		return string();
+	else
+		return string(s, start, end - start);
 }
 
 /*===========================================================================*/
-template <typename T>
-void RString::init_from(T a) {
-	ostrstream oss;
-	oss << a << ends;
-	data_.insert(data_.end(), oss.str(), oss.str() + oss.pcount());
+void pop_token(string & s, const char * delim) {
+	string::size_type i = s.find_first_not_of(delim);
+	i = s.find_first_of(delim, i);
+	i = s.find_first_not_of(delim, i);
+	s.erase(0, i);	
 }
 
 /*===========================================================================*/
-RString::RString(int a) {init_from(a);}
-RString::RString(unsigned a) {init_from(a);}
-RString::RString(long a) {init_from(a);}
-RString::RString(unsigned long a) {init_from(a);}
-RString::RString(double a) {init_from(a);}
-
-/*===========================================================================*/
-RString &RString::operator+=(const RString &a) {
-	insert(end(), a.begin(), a.end());
-	return *this;
-}
-
-/*===========================================================================*/
-bool RString::append_line(istream &is, char terminator) {
-	strstreambuf buf;
-	is.get(buf, terminator);
-	is.get();
-
-	if (! is)
-		return false;
-
-	buf.sputc(0);
-	*this += RString(buf.str());
-
- 	return true;
-}
-
-/*===========================================================================*/
-RVector<RString> RString::
-tokenize(const char *divider) const {
-	RVector<RString> vec;
-	RString empty;
-	pair<RString, const_iterator> result(empty, begin());
-
-	while (result.second != end()) {
-		result = token(result.second, divider);
-		if (result.first.size())
-			vec.push_back(result.first);
-	}
-
-	return vec;
-}
-
-/*===========================================================================*/
-pair<RString, RString::iterator> RString::
-token(const_iterator first, const char *divider) {
-	pair<RString, RString::const_iterator> result =
-	  const_cast<const RString *>(this)->token(first, divider);
-
-	return
-	  make_pair(result.first, const_cast<RString::iterator>(result.second));
-}
-
-/*===========================================================================*/
-pair<RString, RString::const_iterator> RString::
-token(const_iterator first, const char *divider) const {
-// Walk past divider characters.
-	const char *divider_end = divider + strlen(divider);
-
-	while (first != end() &&
-		find(divider, divider_end, *first) != divider_end)
-	{
-		first++;
-	}
-
-	if (first == end())
-		return make_pair(RString(), end());
-
-	const_iterator tail = find_first_of(first, end(), divider,
-	  divider_end);
-
-	return make_pair(RString(first, tail), tail);
-}
-
-/*===========================================================================*/
-pair<RString, RString> RString::cut_tail(const char *divider = "/") const {
-// Find the first match.
-	RVector<char>::const_reverse_iterator ri =
-	  find_first_of(rbegin(), rend(), divider, divider + strlen(divider));
-
-	pair<RString, RString> ret_val;
-
-	if (ri == rend()) {
-// No dividers.
-		ret_val.second = *this;
-	} else {
-		ret_val.first = RString(begin(), ri.base());
-		ret_val.second = RString(ri.base(), end());
-	}
-
-	return ret_val;
-}
-
-/*===========================================================================*/
-struct char_insen_less : public binary_function<char, char, bool> {
-	bool operator()(char x, char y) {return tolower(x) < tolower(y);}
-};
-
-/*===========================================================================*/
-struct char_insen_equal_to : public binary_function<char, char, bool> {
-	bool operator()(char x, char y) {return tolower(x) == tolower(y);}
-};
-
-/*===========================================================================*/
-bool RString::insen_less::operator()(const RString &a,
-const RString &b) const {
+bool
+insen_less<string>::operator()(const string & a, const string & b) const {
 	return lexicographical_compare(a.begin(), a.end(), b.begin(), b.end(),
-	  char_insen_less());
+	  insen_less<char>());
 }
 
 /*===========================================================================*/
-bool RString::insen_equal_to::
-operator()(const RString &a, const RString &b) const {
+bool
+insen_equal_to<string>::operator()(const string & a, const string & b) const {
 	return a.size() == b.size() && equal(a.begin(), a.end(), b.begin(),
-	  char_insen_equal_to());
+	  insen_equal_to<char>());
+}
+
+/*###########################################################################*/
+namespace {
+	template <typename T>
+	T convert(const string & s) {
+		istringstream iss(s.c_str());
+		double dbl;
+		iss >> dbl;
+		Rassert(dbl <= rnlimits<T>::max());
+		Rassert(dbl >= rnlimits<T>::smallest());
+		Rassert(! iss.bad());
+		return static_cast<T>(dbl);
+	}
+
+	template <>
+	bool convert<bool>(const string & s) {
+		insen_equal_to<string> eq;
+		if (eq(s, "true") || eq(s, "t") || eq(s, "1")) {
+			return true;
+		} else if (eq(s, "false") || eq(s, "f") || eq(s, "0")) {
+			return false;
+		}
+
+		Rabort();
+		return false;
+	}
 }
 
 /*===========================================================================*/
-void RString::push_back(const_reference a) {
-	data_.back() = a;
-	data_.push_back(0);
-}
+Conv::Conv(const string & str) :
+	str_(str)
+{}
 
 /*===========================================================================*/
-void RString::test() {
-	RString str_a = "Fred";
-	RString str_b = str_a;
+Conv::operator bool()
+	{ return convert<bool>(str_); }
 
-	Rassert(str_a == str_b);
-	Rassert(str_b == "Fred");
+Conv::operator signed char()
+	{ return convert<char>(str_); }
 
-	str_b[0] = 'n';
-	Rassert(str_b == "nred");
+Conv::operator unsigned char()
+	{ return convert<unsigned char>(str_); }
 
-	str_a = "Elmo";
-	Rassert(str_a == "Elmo");
+Conv::operator short()
+	{ return convert<short>(str_); }
 
-	int x;
-	x = RString("5").convert();
-	Rassert(x == 5);
+Conv::operator unsigned short()
+	{ return convert<unsigned short>(str_); }
 
-	long y;
-	y = RString("-24").convert();
-	Rassert(y == -24);
+Conv::operator int()
+	{ return convert<int>(str_); }
 
-	RVector<RString> vec =
-	  RString("I was walking down the street.").tokenize();
+Conv::operator unsigned()
+	{ return convert<unsigned>(str_); }
 
-	Rassert(vec[0] == "I");
-	Rassert(vec[1] == "was");
-	Rassert(vec[2] == "walking");
-	Rassert(vec[3] == "down");
-	Rassert(vec[4] == "the");
-	Rassert(vec[5] == "street.");
-	Rassert(vec[4] == "the");
+Conv::operator long()
+	{ return convert<long>(str_); }
 
-	RString full_path = "/usr/local/bin/fred";
-	pair<RString, RString> cut_path = full_path.cut_tail();
-	Rassert(cut_path.first == RString("/usr/local/bin/"));
-	Rassert(cut_path.second == RString("fred"));
+Conv::operator unsigned long()
+	{ return convert<unsigned long>(str_); }
 
-//	RString voltage = "12";
-//	double volt = voltage.convert();
-//	cout << volt << "\n";
-}
+Conv::operator float()
+	{ return convert<float>(str_); }
+
+Conv::operator double()
+	{ return convert<double>(str_); }
 
 /*===========================================================================*/
-RString::Converter::operator bool() const {
-	insen_equal_to i_eq;
-	return (i_eq(ref_, "no") ||
-	  i_eq(ref_, "0") ||
-	  i_eq(ref_, "false") ||
-	  i_eq(ref_, "f") ||
-	  i_eq(ref_, "n")) ?
-	  false : true;
+void RString_test() {
+	const char * str = "This is a string    waiting    to be tokenized.\n";
+	cout << str;
+	tokenize(str).print_to_default(cout);
+	cout << "\n";
+	unsigned k = Conv("53");
+	Rassert(k == 53);
+	double l = Conv("123401.23");
+	Rassert(fabs(l - 123401.23) < 0.0000001);
+
+	string fred = "This is a string waiting for its first token to be "
+		"popped.\n";
+
+	string ft = first_token(fred);
+	pop_token(fred);
+	cout << ft << "***" << fred;
+
+	string gene = "This_is_a_string_without_tokens";
+	string emp = "";
+
+	string ft2 = first_token(gene);
+	cout << "Should be whole string: " << ft2 << "\n";
+	string ft3 = first_token(emp);
+	cout << "Should be ****: **" << ft3 << "**\n";
+
+	RVector<string> sv = tokenize(string(""));
 }
 
-/*===========================================================================*/
-template <typename T> T RString::Converter::
-convert_to() const {
-	double a;
-	strstream ss;
-	ss << ref_;
-	ss >> a;
-	Rassert(! ss.fail());
-	return T(a);
 }
-
-RString::Converter::operator int() const {return convert_to<int>();}
-RString::Converter::operator unsigned() const {return convert_to<unsigned>();}
-RString::Converter::operator long() const {return convert_to<long>();}
-RString::Converter::operator unsigned long() const
-  {return convert_to<unsigned long>();}
-RString::Converter::operator float() const {return convert_to<float>();}
-RString::Converter::operator double() const {return convert_to<double>();}

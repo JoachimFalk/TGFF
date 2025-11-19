@@ -4,91 +4,188 @@
 #ifndef R_STD_H_
 #define R_STD_H_
 
+#include <iostream>
+
+namespace rstd {
+// Misc. debugging, type conversion, and control utilities.
+
 // Define ROB_DEBUG to turn on debugging.
 
 /*###########################################################################*/
-class ostream;
-extern ostream cerrhex;
-extern ostream couthex;
+extern std::ostream cerrhex;
+extern std::ostream couthex;
 
 #undef PI
 const double PI = 3.14159265358979323846;
 
+// Use for a sane and fast vector of bools.
+typedef int big_bool;
+
 /*===========================================================================*/
 // Utility
 
-#define MAP(x, end_x) \
-	for (unsigned x = 0; (x) < (unsigned)(end_x); (x)++)
+/* In general, macros are dangerous.  I consider the following MAP macros
+justified.  This case occurs frequently in algorithms.  These make code easier
+to read and maintain. */
 
-#define MAP2(x, end_x, y, end_y) \
-	for (unsigned x = 0; (x) < (unsigned)(end_x); (x)++) \
-		for (unsigned y = 0; (y) < (unsigned)(end_y); (y)++)
+#define MAP(a, end_a) \
+	for (long a = 0; (a) < (end_a); (a)++)
 
-#define MAP3(x, end_x, y, end_y, z, end_z) \
-	for (unsigned x = 0; (x) < (unsigned)(end_x); (x)++) \
-		for (unsigned y = 0; (y) < (unsigned)(end_y); (y)++) \
-			for (unsigned z = 0; (z) < (unsigned)(end_z); (z)++)
+#define MAP2(a, end_a, b, end_b) \
+	for (long a = 0; (a) < (end_a); (a)++) \
+		for (long b = 0; (b) < (end_b); (b)++)
 
-inline bool xor(bool a, bool b) {return a != b;}
+#define MAP3(a, end_a, b, end_b, c, end_c) \
+	for (long a = 0; (a) < (end_a); (a)++) \
+		for (long b = 0; (b) < (end_b); (b)++) \
+			for (long c = 0; (c) < (end_c); (c)++)
+
+#define MAP4(a, end_a, b, end_b, c, end_c, d, end_d) \
+	for (long a = 0; (a) < (end_a); (a)++) \
+		for (long b = 0; (b) < (end_b); (b)++) \
+			for (long c = 0; (c) < (end_c); (c)++) \
+				for (long d = 0; (d) < (end_d); (d)++)
+
+#define MAPU(a, end_a) \
+	for (unsigned long a = 0; (a) < (end_a); (a)++)
+
+#define MAPU2(a, end_a, b, end_b) \
+	for (unsigned long a = 0; (a) < (end_a); (a)++) \
+		for (unsigned long b = 0; (b) < (end_b); (b)++)
+
+#define MAPU3(a, end_a, b, end_b, c, end_c) \
+	for (unsigned long a = 0; (a) < (end_a); (a)++) \
+		for (unsigned long b = 0; (b) < (end_b); (b)++) \
+			for (unsigned long c = 0; (c) < (end_c); (c)++)
+
+#define MAPU4(a, end_a, b, end_b, c, end_c, d, end_d) \
+	for (unsigned long a = 0; (a) < (end_a); (a)++) \
+		for (unsigned long b = 0; (b) < (end_b); (b)++) \
+			for (unsigned long c = 0; (c) < (end_c); (c)++) \
+				for (unsigned long d = 0; (d) < (end_d); (d)++)
 
 /*===========================================================================*/
 // Debugging
-void rexit(const char *s = "");
-void rpos_(const char *file, int line);
-void rabort_(const char *file, int line);
-void rassert_(bool x, const char *file, int line);
 
-/* The behavior of Rdump() and Rdumphex() are not defined until all
-global constructors have been executed. */
-#define Rdump(x) (cerr << #x << ": " << (x) << "\n")
-#define Rdumphex(x) (cerrhex << #x << ": 0x" << (x) << "\n")
-#define Rpos() rpos_(__FILE__, __LINE__)
-#define Rabort() rabort_(__FILE__, __LINE__)
-#define Rassert(x) rassert_((x), __FILE__, __LINE__)
+// Macros need to be used to accomplish this.  Inlines won't work.
 
-#ifndef ROB_DEBUG
-#define RPOS() do {} while (0)
-#define RDEBUG(x) do {} while (0)
-#define RDEBUG_START do {
-#define RDEBUG_END } while (0);
-#define RASSERT(x) do {} while (0)
-#define RLEVEL(x) do {} while (0)
-#define MEM_CHECK(x) do {} while (0)
-#else
+// Print position in code.
+void rpos(const char * file, int line);
+#define Rpos() rstd::rpos(__FILE__, __LINE__)
 
-extern int rob_debug_;
-#define RPOS() if (rob_debug_) rpos_(__FILE__, __LINE__)
-#define RDEBUG(x) if (rob_debug_) (x)
-#define RDEBUG_START if (rob_debug_) {
-#define RDEBUG_END }
-#define RASSERT(x) if (rob_debug_) rassert_((x), __FILE__, __LINE__)
-#define RDUMP(x) if (rob_debug_) cerr << #x << ": " << (x) << "\n"
-#define RDUMPHEX(x) if (rob_debug_) cerrhex << #x << ": 0x" << (x) << "\n"
-#define RLEVEL(x) (rob_debug_ = (x))
-#define MEM_CHECK(x) MemChecker::check(x)
+// Print position in code and abort after printing message.
+void rabort(const char * file, int line,
+	const char * message = "Program aborted.\n");
 
-/*===========================================================================*/
-class MemChecker {
-/* Redefines new and delete to track outstanding heap allocations.
-Relies on the last object on the link line being the first translation
-unit in which static and global initializations are done.
-This is just for debugging. */
+void rexit(const char * message = "Exiting.\n");
 
-public:
-	static void start();
-	static void inc();
-	static void dec();
-	static void set_mem(int mem);
-	static int out();
-	static void set_watch(bool watch);
-	static void check(class ostream &os);
+#define Rabort() rstd::rabort(__FILE__, __LINE__)
 
-private:
-		static int out_mem_;
-		static bool watching_;
+// Abort, printing position in code, if (! x).
+void rassert(bool x, const char * file, int line);
+#define Rassert(x) rstd::rassert((x), __FILE__, __LINE__)
+
+inline void rconfirm(bool x, const char * message) { if (! x) rexit(message); }
+
+// Print variable name and contents.  For temporary debugging use only.
+#define Rdump(x) (std::cerr << #x << ": " << (x) << std::endl)
+#define Rdumphex(x) (rstd::cerrhex << #x << ": 0x" << (x) << std::endl)
+
+template <bool> struct static_assert;
+template<> struct static_assert<true> { static_assert() {} };
+// No false definition.  Compile-time failure if assertion fails.
+#define STATIC_ASSERT(x) rstd::static_assert<(x)>()
+
+template <int I>
+struct int_to_type {
+	enum { value = I };
 };
 
+template <typename T>
+struct type_to_type {
+	typedef T orig_type;
+};
+
+template <typename T>
+struct conversion_exists_helper {
+	struct YES { char a; };
+	struct NO { char a[5]; };
+
+	static YES test(T);
+	static NO test(...);
+};
+
+template <typename T>
+	T make_instance();
+
+template <typename D, typename B>
+struct conversion_exists {
+	enum { result =
+		(sizeof(conversion_exists_helper<B>::test(
+		make_instance<D>())) ==
+		sizeof(typename conversion_exists_helper<B>::YES)) };
+};
+
+template <typename A, typename B>
+struct same_type {
+	enum { result = 0 };
+};
+
+template <typename A>
+struct same_type<A, A> {
+	enum { result = 1 };
+};
+
+template <typename D, typename B>
+struct same_or_derived {
+	enum { result = conversion_exists<const D *, const B *>::result &&
+		! same_type<const void *, const B *>::result };
+};
+
+#define SAME_OR_DERIVED(D, B) \
+	(CONVERSION_EXISTS(const D *, const B *) && \
+	! SAME_TYPE(const void *, const B *))
+
+#ifdef ROB_DEBUG
+
+#define RDEBUG(x) (x)
+#define RASSERT(x) rstd::rassert((x), __FILE__, __LINE__)
+#define RCONFIRM(x, y) rstd::rconfirm((x), (y))
+#else
+
+#define RDEBUG(x) do {} while (0)
+#define RASSERT(x) do {} while (0)
+#define RCONFIRM(x, y) do {} while (0)
 #endif
 
+/*===========================================================================*/
+// The following two are safe.
+template <typename T>
+	const T & rtoconst(T & x) { return x; }
+
+template <typename T>
+	const T * ptoconst(T * x) { return x; }
+
+/* These are potentially dangerous.  Use to avoid duplicate code (and errors)
+in const and non-const methods. */
+
+template <typename T>
+	T & runconst(const T & x) { return const_cast<T & >(x); }
+
+template <typename T>
+	T * punconst(const T * x) { return const_cast<T *>(x); }
+
+// Type conversions which are run-time checked when debugging is on.
+int to_signed(unsigned x);
+long to_signed(unsigned long x);
+unsigned to_unsigned(int x);
+unsigned long to_unsigned(long x);
+
+/*===========================================================================*/
+void RStd_test();
+
 /*###########################################################################*/
+#include "RStd.cct"
+}
+
 #endif

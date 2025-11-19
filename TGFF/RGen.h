@@ -5,15 +5,33 @@
 #define R_GEN_H_
 
 /*###########################################################################*/
+#include "HolderPtr.h"
+#include "Interface.h"
 #include "RVector.h"
 
-/*##########################################################################*/
-class RGen {
-// Random number generator.  True Gaussian pseudo-random variables.
-public:
-	static RGen gen;
+#include <iosfwd>
 
+namespace rstd {
+/*===========================================================================*/
+// Random number generator.  True Gaussian pseudo-random variables.
+
+class RGen :
+	public Clones<RGen>,
+	public Swaps<RGen>
+{
+	typedef RGen self;
+
+public:
+// Construction
+	virtual ~RGen();
 	explicit RGen(int seed = 1);
+
+// Interface
+
+	virtual self * clone() const { return new self(*this); }
+	virtual void rswap(self & a);
+
+// Final
 	void set_seed(int seed = 1);
 	void set_seed(int i, int j, int k, int l);
 
@@ -24,7 +42,7 @@ public:
 	double gauss01();
 
 // Makes it work with STL random_shuffle().
-	unsigned operator()(int ceil);
+	int operator()(int ceiling);
 
 // [low, high)
 	double flat_range_d(double low, double high);
@@ -40,13 +58,19 @@ public:
 // Returns 1 if a randomly generated number [0:1) is below the cut-off.
 	bool flip(double cut_off = 0.5);
 
-	static void test();
+// Get access to a global generator which is allocated on first use.
+	static RGen & gen();
 
 private:
+	static void gen_test_data(std::ostream & os);
+
 		int ip_, jp_;
 		float c_, cd_, cm_;
-		RVector<float> u_;
+		HolderPtr<RVector<float> > u_;
+
+	friend void RGen_test();
 };
 
 /*###########################################################################*/
+}
 #endif
