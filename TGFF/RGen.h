@@ -1,4 +1,4 @@
-// Copyright 2000 by Robert Dick.
+// Copyright 2008 by Robert Dick.
 // All rights reserved.
 
 #ifndef R_GEN_H_
@@ -70,6 +70,8 @@ private:
 
 	friend void RGen_test();
 };
+
+void RGen_test();
 
 /*###########################################################################*/
 }

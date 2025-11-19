@@ -1,4 +1,4 @@
-// Copyright 2000 by Keith Vallerio, David Rhodes, and Robert Dick.
+// Copyright 2008 by Robert Dick, David Rhodes, and Keith Vallerio.
 // All rights reserved.
 
 // Warning: This code uses 'new' in a non-exception-safe manner

@@ -1,4 +1,4 @@
-// Copyright 2000 by Robert Dick.
+// Copyright 2008 by Robert Dick.
 // All rights reserved.
 
 #include "RVector.h"
@@ -67,7 +67,7 @@ EQ eq, const T precision, long timeout) {
 		--timeout;
 	}
 
-	if (abs((func(ret.second) - target) * full_range) < precision) {
+	if (std::abs((func(ret.second) - target) * full_range) < precision) {
 		ret.first |= SearchHalt::GOOD;
 	}
 
@@ -132,7 +132,7 @@ int_chop_search(T target, long low, long high, FUNC func, const T precision) {
 		ret = std::make_pair(SearchHalt::MATCH, high);
 	}
 
-	if (abs(func(ret.second) - target) < full_range / precision) {
+	if (std::abs(func(ret.second) - target) < full_range / precision) {
 		ret.first |= SearchHalt::GOOD;
 	}
 

@@ -1,4 +1,4 @@
-// Copyright 2000 by Robert Dick.
+// Copyright 2008 by Robert Dick.
 // All rights reserved.
 
 #ifndef R_ALGO_H_
@@ -14,6 +14,7 @@
 #include <utility>
 #include <iosfwd>
 #include <cstdlib>
+#include <cmath>
 
 namespace rstd {
 

@@ -35,7 +35,7 @@ LINK := $(CC) $(OPTS) $(L_OPTS)
 	@echo "***** Depending -> $@"
 	@sh -ec '$(DEPENDS) $< | $(SED_DEPEND) > $@'
 
-tgff: ArgPack.o DBase.o Epsilon.o Graph.o Interface.o main.o PGraph.o psprint.o RGen.o RMath.o RStd.o RString.o TG.o TGraph.o
+tgff: RGen.o Epsilon.o TGraph.o DBase.o TG.o ArgPack.o RMath.o psprint.o RStd.o main.o RString.o PGraph.o Interface.o Graph.o
 	$(REPORT)
 	@echo "***** Linking -> $@"
 	@$(LINK) $(TO) $@ $(filter %.o,$^)
@@ -56,10 +56,15 @@ Graph.o: Graph.cc Graph.h RStd.h RStd.cct RVector.h Interface.h \
   RFunctional.h Interface.cct RVector.cct Graph.cct Epsilon.h Epsilon.cct
 Interface.o: Interface.cc Interface.h RStd.h RStd.cct RFunctional.h \
   Interface.cct
+main.o: main.cc ArgPack.h RVector.h RStd.h RStd.cct Interface.h \
+  RFunctional.h Interface.cct RVector.cct
 PGraph.o: PGraph.cc PGraph.h RVector.h RStd.h RStd.cct Interface.h \
   RFunctional.h Interface.cct RVector.cct TG.h RString.h RString.cct \
   Graph.h Graph.cct ArgPack.h RGen.h HolderPtr.h HolderPtr.cct RMath.h \
   Epsilon.h Epsilon.cct RMath.cct
+psprint.o: psprint.cc RStd.h RStd.cct ArgPack.h RVector.h Interface.h \
+  RFunctional.h Interface.cct RVector.cct TGraph.h TG.h RString.h \
+  RString.cct Graph.h Graph.cct PGraph.h
 RGen.o: RGen.cc RGen.h HolderPtr.h Interface.h RStd.h RStd.cct \
   RFunctional.h Interface.cct HolderPtr.cct RVector.h RVector.cct RMath.h \
   Epsilon.h Epsilon.cct RMath.cct RGenData.h
@@ -79,9 +84,4 @@ TGraph.o: TGraph.cc RMath.h RVector.h RStd.h RStd.cct Interface.h \
   RFunctional.h Interface.cct RVector.cct Epsilon.h Epsilon.cct RMath.cct \
   TGraph.h TG.h RString.h RString.cct Graph.h Graph.cct ArgPack.h RGen.h \
   HolderPtr.h HolderPtr.cct RAlgo.h RAlgo.cct
-main.o: main.cc ArgPack.h RVector.h RStd.h RStd.cct Interface.h \
-  RFunctional.h Interface.cct RVector.cct
-psprint.o: psprint.cc RStd.h RStd.cct ArgPack.h RVector.h Interface.h \
-  RFunctional.h Interface.cct RVector.cct TGraph.h TG.h RString.h \
-  RString.cct Graph.h Graph.cct PGraph.h
 

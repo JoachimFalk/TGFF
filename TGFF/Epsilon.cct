@@ -1,4 +1,4 @@
-// Copyright 2000 by Robert Dick.
+// Copyright 2008 by Robert Dick.
 // All rights reserved.
 
 /*###########################################################################*/
@@ -8,7 +8,7 @@ bool eps_is_equal_to(const T & a, const T & b, const T & ref) {
 fuzz for multiple operations. */
 
 	bool val = fabs(a - b) <=
-		max(ref, std::max(fabs(a), fabs(b))) *
+		max(ref, static_cast<T>(std::max(fabs(a), fabs(b)))) *
 		std::numeric_limits<T>::epsilon() * 512;
 #if 0
 	if (! val) {
