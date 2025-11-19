@@ -1,0 +1,9 @@
+eps_write
+tg_write
+pe_write
+
+table_label COMMUN
+table_cnt 3
+table_attrib price 80 20
+type_attrib exec_time 50 20
+trans_write

@@ -1,0 +1,26 @@
+// Copyright 2000 by Robert Dick.
+// All rights reserved.
+
+/*###########################################################################*/
+template <typename T>
+bool eps_inc<T>::operator()(T a) const {
+	T simple_inc = a + abs(a) * eps_;
+
+	if (simple_inc > a)
+		return simple_inc;
+
+	RASSERT(a + min_ > a);
+	return a + min_;
+}
+
+/*===========================================================================*/
+template <typename T>
+bool eps_dec<T>::operator()(T a) const {
+	T simple_dec = a - abs(a) * eps_;
+
+	if (simple_dec < a)
+		return simple_dec;
+
+	RASSERT(a - min_ < a);
+	return a - min_;
+}

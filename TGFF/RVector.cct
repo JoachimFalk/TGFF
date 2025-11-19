@@ -1,0 +1,66 @@
+// Copyright 2000 by Robert Dick.
+// All rights reserved.
+
+/*###########################################################################*/
+template <typename T>
+RVector<T>::reference RVector<T>::operator[](size_type x) {
+#ifdef ROB_DEBUG
+	if (x >= size()) {
+		cerr << "For datatype " << typeid(*this).name() << ": size = " <<
+		  size() << ".  Reference = " << x << "\n" << flush;
+		Rabort();
+	}
+#endif
+
+	return super::operator[](x);
+}
+
+/*===========================================================================*/
+template <typename T>
+RVector<T>::const_reference RVector<T>::operator[](size_type x) const {
+#ifdef ROB_DEBUG
+	if (x >= size()) {
+		cerr << "For datatype " << typeid(*this).name() << ": size = " <<
+		  size() << ".  Reference = " << x << "\n" << flush;
+		Rabort();
+	}
+#endif
+
+	return super::operator[](x);
+}
+
+/*###########################################################################*/
+template<typename T> template <typename Container>
+void RVector2<T>::resize2(const Container &c, const T &value) {
+	resize(c.size());
+	MAP(x, c.size()) (*this)[x].resize(c[x].size(), value);
+}
+
+/*===========================================================================*/
+template <typename T> template <typename Container>
+void RVector2<T>::resize2(const Container &c) {
+	resize(c.size());
+	MAP(x, c.size()) (*this)[x].resize(c[x].size());
+}
+
+/*###########################################################################*/
+template <typename T> template <typename Container>
+void RVector3<T>::resize3(const Container &c, const T &value) {
+	resize(c.size());
+	MAP(x, c.size()) {
+		(*this)[x].resize(c[x].size());
+		MAP(y, c[x].size())
+			(*this)[x][y].resize(c[x][y].size(), value);
+	}
+}
+
+/*===========================================================================*/
+template <typename T> template <typename Container>
+void RVector3<T>::resize3(const Container &c) {
+	resize(c.size());
+	MAP(x, c.size()) {
+		(*this)[x].resize(c[x].size());
+		MAP(y, c[x].size())
+			(*this)[x][y].resize(c[x][y].size());
+	}
+}

@@ -1,0 +1,55 @@
+// Copyright 2000 by Robert Dick.
+// All rights reserved.
+
+/*###########################################################################*/
+template <typename T, typename P> T ring_mod(T a, P period) {
+	RASSERT(period > 0);
+	if (a >= 0) {
+		return a % period;
+	} else {
+		return ((a + 1) % period) + period - 1;
+	}
+}
+
+/*===========================================================================*/
+template <typename P> unsigned ring_mod(unsigned a, P period) {
+	RASSERT(period > 0);
+	return a % period;
+}
+
+/*===========================================================================*/
+template <typename P> unsigned long ring_mod(unsigned long a, P period) {
+	RASSERT(period > 0);
+	return a % period;
+}
+
+/*===========================================================================*/
+template <typename P> double ring_mod(double a, P period) {
+	RASSERT(period > 0);
+	return (a >= 0) ? fmod(a, period) : fmod(a + 1, period) + period - 1;
+}
+
+/*===========================================================================*/
+template <typename P> float ring_mod(float a, P period) {
+	RASSERT(period > 0);
+	return (a >= 0) ? fmod(a, period) : fmod(a + 1, period) + period - 1;
+}
+
+/*###########################################################################*/
+template <typename T, typename P> T interval_round(T a, P period) {
+	RASSERT(period > 0);
+	return a >= 0 ? ((2 * a + period) / (2 * period)) * period :
+	  ((2 * a + 1 - period) / (2 * period)) * period;
+}
+
+/*===========================================================================*/
+template <typename P> double interval_round(double a, P period) {
+	RASSERT(period > 0);
+	return rint(a / period) * period;
+}
+
+/*===========================================================================*/
+template <typename P> float interval_round(float a, P period) {
+	RASSERT(period > 0);
+	return rint(a / period) * period;
+}

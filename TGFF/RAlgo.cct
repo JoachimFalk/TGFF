@@ -1,0 +1,67 @@
+// Copyright 2000 by Robert Dick.
+// All rights reserved.
+
+/*###########################################################################*/
+template <typename InputIterator>
+void print(InputIterator first, InputIterator last, ostream &os,
+	const char *sep = " ", const char *term = "\n")
+{
+	while (first != last) {
+		os << *first;
+		first++;
+		if (first != last)
+			os << sep;
+	}
+	os << term;
+}
+
+/*===========================================================================*/
+template <typename Pair>
+struct less_1st_ref : public binary_function<Pair, Pair, bool> {
+    bool operator()(const Pair &x, const Pair &y) const
+	  {return *(x.first) < *(y.first); }
+}; 
+
+/*-------------------------------------*/
+// Puts indexes of elements in [begin, end), in increasing order, to dest.
+template <typename InputIterator, typename OutputIterator>
+OutputIterator pri_map(InputIterator begin, const InputIterator end,
+OutputIterator dest) {
+	typedef pair<InputIterator, unsigned> PriPair;
+
+	size_t size = end - begin;
+
+	PriPair *pair_vec = new PriPair[size];
+
+	for (size_t x = 0; begin < end; x++, begin++)
+		pair_vec[x] = make_pair(begin, x);
+
+	sort(&pair_vec[0], &pair_vec[size], less_1st_ref<PriPair>());
+
+	for (size_t x = 0; x < size; x++, dest++)
+		*dest = pair_vec[x].second;
+
+	delete[] pair_vec;
+	return dest;
+}
+
+/*===========================================================================*/
+template <class OutputIterator, class RandomNumberGenerator>
+OutputIterator random_order(unsigned long first, unsigned long last,
+unsigned long range, OutputIterator out, RandomNumberGenerator& rand) {
+	RASSERT(last > first && last - first >= range);
+	unsigned long remaining = last - first;
+
+  while (range > 0) {
+    if (rand(remaining) < range) {
+      *out = first;
+      ++out;
+      --range;
+    }
+
+    --remaining;
+    ++first;
+  }
+  return out;
+}
+
