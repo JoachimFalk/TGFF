@@ -97,7 +97,7 @@ increasing deadlines. */
 		}
 	}
 
-// Assure that periods >= deadlines if requested.
+// Ensure that periods >= deadlines if requested.
 	if (ArgPack::ap().p_greater_deadline) {
 		double new_grain = deadline_grain;
 

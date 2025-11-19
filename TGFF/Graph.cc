@@ -295,7 +295,7 @@ Rabort();
 	}
 
 // check for negative weight
-	eps_equal_to<double> eq(1E10);
+	eps_equal_to<double, 10> eq;
 	MAP(x, edge_.size()) {
 //#warning THIS CODE IS WRONG
 		RASSERT(eq(distance[edge_[x].to_], distance[edge_[x].from_] +

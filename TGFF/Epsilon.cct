@@ -7,9 +7,15 @@ bool eps_is_equal_to(const T & a, const T & b, const T & ref) {
 /* The constant is a little annoying.  It needs to allow enough
 fuzz for multiple operations. */
 
-	return fabs(a - b) <=
+	bool val = fabs(a - b) <=
 		max(ref, std::max(fabs(a), fabs(b))) *
 		std::numeric_limits<T>::epsilon() * 512;
+#if 0
+	if (! val) {
+		Rassert(a != b);
+	}
+#endif
+	return val;
 }
 
 /*===========================================================================*/
@@ -17,95 +23,87 @@ template <typename T>
 bool eps_is_less(const T & a, const T & b, const T & ref) {
 /* The constant is a little annoying.  It needs to allow enough
 fuzz for multiple operations. */
-
-	return b - a > std::max(ref, std::max(fabs(a), fabs(b))) *
+	bool val = b - a > std::max(ref, std::max(fabs(a), fabs(b))) *
 		std::numeric_limits<T>::epsilon() * 512;
+#if 0
+	if (val) {
+		Rassert(a < b);
+	}
+#endif
+	return val;
 }
 
 /*###########################################################################*/
-template <typename T>
-eps_equal_to<T>::eps_equal_to(T ref) :
-	ref_(ref)
-{
-	RASSERT(ref_ >= 0);
-}
+template <typename T, int REF_EXP>
+eps_equal_to<T, REF_EXP>::eps_equal_to() :
+	ref_(pow(10.0, REF_EXP))
+{}
 
 /*===========================================================================*/
-template <typename T>
+template <typename T, int REF_EXP>
 bool
-eps_equal_to<T>::operator()(const T & a, const T & b) const {
+eps_equal_to<T, REF_EXP>::operator()(const T & a, const T & b) const {
 	return eps_is_equal_to(a, b, ref_);
 }
 
-
 /*###########################################################################*/
-template <typename T>
-eps_less<T>::eps_less(T ref) :
-	ref_(ref)
-{
-	RASSERT(ref_ >= 0);
-}
+template <typename T, int REF_EXP>
+eps_less<T, REF_EXP>::eps_less() :
+	ref_(pow(10.0, REF_EXP))
+{}
 
 /*===========================================================================*/
-template <typename T>
+template <typename T, int REF_EXP>
 bool
-eps_less<T>::operator()(const T & a, const T & b) const {
+eps_less<T, REF_EXP>::operator()(const T & a, const T & b) const {
 	return eps_is_less(a, b, ref_);
 }
 
 /*###########################################################################*/
-template <typename T>
-eps_not_equal_to<T>::eps_not_equal_to<T>(T ref) :
-	ref_(ref)
-{
-	RASSERT(ref_ >= 0);
-}
+template <typename T, int REF_EXP>
+eps_not_equal_to<T, REF_EXP>::eps_not_equal_to() :
+	ref_(pow(10.0, REF_EXP))
+{}
 
-template <typename T>
+template <typename T, int REF_EXP>
 bool
-eps_not_equal_to<T>::operator()(const T & a, const T & b) const {
+eps_not_equal_to<T, REF_EXP>::operator()(const T & a, const T & b) const {
 	return ! eps_is_equal_to(a, b, ref_);
 }
 
 /*===========================================================================*/
-template <typename T>
-eps_greater<T>::eps_greater(T ref) :
-	ref_(ref)
-{
-	RASSERT(ref_ >= 0);
-}
+template <typename T, int REF_EXP>
+eps_greater<T, REF_EXP>::eps_greater() :
+	ref_(pow(10.0, REF_EXP))
+{}
 
-template <typename T>
+template <typename T, int REF_EXP>
 bool
-eps_greater<T>::operator()(const T & a, const T & b) const {
+eps_greater<T, REF_EXP>::operator()(const T & a, const T & b) const {
 	return eps_is_less(b, a, ref_);
 }
 
 /*===========================================================================*/
-template <typename T>
-eps_less_equal<T>::eps_less_equal(T ref) :
-	ref_(ref)
-{
-	RASSERT(ref_ >= 0);
-}
+template <typename T, int REF_EXP>
+eps_less_equal<T, REF_EXP>::eps_less_equal() :
+	ref_(pow(10.0, REF_EXP))
+{}
 
-template <typename T>
+template <typename T, int REF_EXP>
 bool
-eps_less_equal<T>::operator()(const T & a, const T & b) const {
+eps_less_equal<T, REF_EXP>::operator()(const T & a, const T & b) const {
 	return ! eps_is_less(b, a, ref_);
 }
 
 /*===========================================================================*/
-template <typename T>
-eps_greater_equal<T>::eps_greater_equal(T ref) :
-	ref_(ref)
-{
-	RASSERT(ref_ >= 0);
-}
+template <typename T, int REF_EXP>
+eps_greater_equal<T, REF_EXP>::eps_greater_equal() :
+	ref_(pow(10.0, REF_EXP))
+{}
 
-template <typename T>
+template <typename T, int REF_EXP>
 bool
-eps_greater_equal<T>::operator()(const T & a, const T & b) const {
+eps_greater_equal<T, REF_EXP>::operator()(const T & a, const T & b) const {
 	return ! eps_is_less(a, b, ref_);
 }
 
@@ -153,9 +151,9 @@ void eps_dec<T>::operator()(T & a) const {
 }
 
 /*###########################################################################*/
-template <typename T>
+template <typename T, int REF_EXP>
 comp_type
-eps_comp_obj<T>::operator()(const T & a, const T & b) const {
+eps_comp_obj<T, REF_EXP>::operator()(const T & a, const T & b) const {
 	if (lt_(a, b)) {
 		return LESS;
 	} else if (lt_(b, a)) {
@@ -163,12 +161,4 @@ eps_comp_obj<T>::operator()(const T & a, const T & b) const {
 	} else {
 		return EQ;
 	}
-}
-
-/*===========================================================================*/
-template <typename T, T ref>
-comp_type
-eps_comp(const T & a, const T & b) {
-	static const eps_comp_obj<T> cmp(ref);
-	return cmp(a, b);
 }

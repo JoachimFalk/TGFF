@@ -91,6 +91,7 @@ namespace {
 			return false;
 		}
 
+		Rdump(s);
 		Rabort();
 		return false;
 	}

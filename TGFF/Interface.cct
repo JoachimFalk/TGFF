@@ -10,7 +10,7 @@ void PrintsBase<T, true, true>::print_to(std::ostream & os) const {
 /*===========================================================================*/
 template <typename T, bool PROVIDE>
 std::ostream &
-rstd::operator<<(std::ostream & os, const PrintsBase<T, true, PROVIDE> & p) {
+operator<<(std::ostream & os, const PrintsBase<T, true, PROVIDE> & p) {
 	static_cast<const T &>(p).print_to(os);
 	return os;
 }
@@ -18,7 +18,7 @@ rstd::operator<<(std::ostream & os, const PrintsBase<T, true, PROVIDE> & p) {
 /*===========================================================================*/
 template <typename T>
 std::ostream &
-rstd::operator<<(std::ostream & os, const PrintsBase<T, true, false> & p) {
+operator<<(std::ostream & os, const PrintsBase<T, true, false> & p) {
 	static_cast<const T &>(p).print_to(os);
 	return os;
 }
@@ -44,16 +44,16 @@ void print_cont(const Container & c, std::ostream & os, const char * sep) {
 
 /*###########################################################################*/
 template <typename T>
-rstd::comp_type
-rstd::CompsBase<T, true, true>::comp(const T & b) const {
+comp_type
+CompsBase<T, true, true>::comp(const T & b) const {
 	const T & aa = static_cast<const T &>(*this);
 	return aa.comp_default(b);
 }
 
 /*===========================================================================*/
 template <typename T>
-rstd::comp_type
-rstd::comp_obj<T>::operator()(const T & a, const T & b) const {
+comp_type
+comp_obj<T>::operator()(const T & a, const T & b) const {
 	return comp(a, b);
 }
 
@@ -64,7 +64,7 @@ template <typename T, bool COMPS_SELF>
 /*===========================================================================*/
 template <typename T>
 struct comp_helper<T, false> {
-	static rstd::comp_type comp(const T & a, const T & b) {
+	static comp_type comp(const T & a, const T & b) {
 		if (a < b) {
 			return LESS;
 		} else if (b < a) {
@@ -78,24 +78,24 @@ struct comp_helper<T, false> {
 /*===========================================================================*/
 template <typename T>
 struct comp_helper<T, true> {
-	static rstd::comp_type comp(const T & a, const T & b) {
+	static comp_type comp(const T & a, const T & b) {
 		return a.comp(b);
 	}
 };
 
 /*===========================================================================*/
 template <typename T>
-rstd::comp_type
+comp_type
 comp(const T & a, const T & b) {
-	return comp_helper<T, rstd::same_or_derived<T, rstd::CompsRoot>::result>::
+	return comp_helper<T, same_or_derived<T, CompsRoot>::result>::
 		comp(a, b);
 }
 
 /*===========================================================================*/
 template <typename I,
-typename rstd::comp_func<typename
-std::iterator_traits<I>::value_type>::func COMP> rstd::comp_type
-rstd::comp_cont(I first1, I last1, I first2, I last2) {
+typename comp_func<typename
+std::iterator_traits<I>::value_type>::func COMP> comp_type
+comp_cont(I first1, I last1, I first2, I last2) {
 	const typename std::iterator_traits<I>::difference_type sz1 = last1 - first1;
 	const typename std::iterator_traits<I>::difference_type sz2 = last2 - first2;
 
@@ -119,16 +119,16 @@ rstd::comp_cont(I first1, I last1, I first2, I last2) {
 
 /*===========================================================================*/
 template <typename I>
-rstd::comp_type
-rstd::comp_cont(I first1, I last1, I first2, I last2) {
+comp_type
+comp_cont(I first1, I last1, I first2, I last2) {
 	return comp_cont<I, &comp<typename std::iterator_traits<I>::value_type> >(
 		first1, last1, first2, last2);
 }
 
 /*===========================================================================*/
 template <typename C>
-rstd::comp_type
-rstd::comp_cont(const C & c1, const C & c2) {
+comp_type
+comp_cont(const C & c1, const C & c2) {
 	return comp_cont<typename C::const_iterator,
 		&comp<typename C::value_type> >(
 		c1.begin(), c1.end(), c2.begin(), c2.end());
@@ -137,7 +137,7 @@ rstd::comp_cont(const C & c1, const C & c2) {
 /*===========================================================================*/
 template <typename T, bool PROVIDE>
 bool
-rstd::operator<(const CompsBase<T, true, PROVIDE> & a,
+operator<(const CompsBase<T, true, PROVIDE> & a,
 const CompsBase<T, true, PROVIDE> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -147,7 +147,7 @@ const CompsBase<T, true, PROVIDE> & b) {
 /*===========================================================================*/
 template <typename T>
 bool
-rstd::operator<(const CompsBase<T, true, false> & a,
+operator<(const CompsBase<T, true, false> & a,
 const CompsBase<T, true, false> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -157,7 +157,7 @@ const CompsBase<T, true, false> & b) {
 /*===========================================================================*/
 template <typename T, bool PROVIDE>
 bool
-rstd::operator==(const CompsBase<T, true, PROVIDE> & a,
+operator==(const CompsBase<T, true, PROVIDE> & a,
 const CompsBase<T, true, PROVIDE> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -167,7 +167,7 @@ const CompsBase<T, true, PROVIDE> & b) {
 /*===========================================================================*/
 template <typename T>
 bool
-rstd::operator==(const CompsBase<T, true, false> & a,
+operator==(const CompsBase<T, true, false> & a,
 const CompsBase<T, true, false> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -177,7 +177,7 @@ const CompsBase<T, true, false> & b) {
 /*===========================================================================*/
 template <typename T, bool PROVIDE>
 bool
-rstd::operator!=(const CompsBase<T, true, PROVIDE> & a,
+operator!=(const CompsBase<T, true, PROVIDE> & a,
 const CompsBase<T, true, PROVIDE> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -187,7 +187,7 @@ const CompsBase<T, true, PROVIDE> & b) {
 /*===========================================================================*/
 template <typename T>
 bool
-rstd::operator!=(const CompsBase<T, true, false> & a,
+operator!=(const CompsBase<T, true, false> & a,
 const CompsBase<T, true, false> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -197,7 +197,7 @@ const CompsBase<T, true, false> & b) {
 /*===========================================================================*/
 template <typename T, bool PROVIDE>
 bool
-rstd::operator>(const CompsBase<T, true, PROVIDE> & a,
+operator>(const CompsBase<T, true, PROVIDE> & a,
 const CompsBase<T, true, PROVIDE> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -207,7 +207,7 @@ const CompsBase<T, true, PROVIDE> & b) {
 /*===========================================================================*/
 template <typename T>
 bool
-rstd::operator>(const CompsBase<T, true, false> & a,
+operator>(const CompsBase<T, true, false> & a,
 const CompsBase<T, true, false> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -217,7 +217,7 @@ const CompsBase<T, true, false> & b) {
 /*===========================================================================*/
 template <typename T, bool PROVIDE>
 bool
-rstd::operator<=(const CompsBase<T, true, PROVIDE> & a,
+operator<=(const CompsBase<T, true, PROVIDE> & a,
 const CompsBase<T, true, PROVIDE> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -227,7 +227,7 @@ const CompsBase<T, true, PROVIDE> & b) {
 /*===========================================================================*/
 template <typename T>
 bool
-rstd::operator<=(const CompsBase<T, true, false> & a,
+operator<=(const CompsBase<T, true, false> & a,
 const CompsBase<T, true, false> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -237,7 +237,7 @@ const CompsBase<T, true, false> & b) {
 /*===========================================================================*/
 template <typename T, bool PROVIDE>
 bool
-rstd::operator>=(const CompsBase<T, true, PROVIDE> & a,
+operator>=(const CompsBase<T, true, PROVIDE> & a,
 const CompsBase<T, true, PROVIDE> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -247,7 +247,7 @@ const CompsBase<T, true, PROVIDE> & b) {
 /*===========================================================================*/
 template <typename T>
 bool
-rstd::operator>=(const CompsBase<T, true, false> & a,
+operator>=(const CompsBase<T, true, false> & a,
 const CompsBase<T, true, false> & b) {
 	const T & aa = static_cast<const T &>(a);
 	const T & bb = static_cast<const T &>(b);
@@ -275,7 +275,7 @@ struct clone_helper<T, true> {
 /*===========================================================================*/
 template <typename T>
 T *
-rstd::clone(const T & a) {
+clone(const T & a) {
 	RASSERT(&a);
 	return clone_helper<T, same_or_derived<T, ClonesBase>::result>::clone(a);
 }
@@ -306,7 +306,7 @@ struct rswap_helper<T, true> {
 
 /*===========================================================================*/
 template <typename T>
-void rstd::rswap(T & a, T & b) {
+void rswap(T & a, T & b) {
 	return rswap_helper<T, same_or_derived<T, SwapsBase>::result>::rswap(a, b);
 }
 
@@ -334,7 +334,7 @@ struct scheck_helper<T, true> {
 
 /*===========================================================================*/
 template <typename T>
-rstd::SChecks<T>::~SChecks() {
+SChecks<T>::~SChecks() {
 #if defined ROB_DEBUG
 	typedef void (T::*SCK)() const;
 	SCK sckd = &T::self_check_deep;
@@ -346,14 +346,14 @@ rstd::SChecks<T>::~SChecks() {
 
 /*===========================================================================*/
 template <typename T>
-void rstd::try_scheck_deep(const T & a) {
+void try_scheck_deep(const T & a) {
 	return scheck_helper<T,
 		same_or_derived<T, SChecksBase>::result>::scheck_deep(a);
 }
 
 /*===========================================================================*/
 template <typename ITER>
-void rstd::map_self_check_deep(ITER begin, ITER end) {
+void map_self_check_deep(ITER begin, ITER end) {
 	for (; begin != end; ++begin) {
 		try_scheck_deep(*begin);
 	}

@@ -9,11 +9,13 @@ There is a link to the TGFF web page at
 http://www.ee.princeton.edu/~cad/projects.html.
 
 ----
-Building
+Building and installing
 
 TGFF builds with GNU make and a recent version of GCC's C++
-compiler.  We use version 2.95.3.  Other makes and C++
-compilers may also work.
+compiler.  We use version 4.0.2.  Other makes and C++
+compilers may also work.  If you want to install TGFF in a
+shared directory, just copy the tgff file there and set the
+file permissions appropriately.
 
 ----
 Getting Started

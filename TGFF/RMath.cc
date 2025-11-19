@@ -58,9 +58,7 @@ double pdf_triangle(double urv01_a, double urv01_b, double slope) {
 
 /*===========================================================================*/
 static double lcm(double i, double j, double ref) {
-	eps_equal_to<double> eq(ref);
-
-	if (eq(i, j)) {
+	if (eps_is_equal_to(i, j, ref)) {
 		return i;
 	}
 
@@ -83,7 +81,7 @@ static double lcm(double i, double j, double ref) {
 			if (old_j_mul == j_mul) ++j_mul;
 			j_prod = j_mul * j;
 		}
-	} while (! eq(i_prod, j_prod));
+	} while (! eps_is_equal_to(i_prod, j_prod, ref));
 
 	return i_prod;
 }
@@ -479,10 +477,8 @@ the rest of the code. */
 // Cache the last value returned.
 	static pair<double, double> cache;
 
-	eps_equal_to<double> eq;
-
 	pair<double, double> current_cache = cache;
-	if (eq(z, current_cache.first)) {
+	if (eps_is_equal_to(z, current_cache.first, eps)) {
 		return current_cache.second;
 	}
 

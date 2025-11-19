@@ -17,6 +17,11 @@
 #include "RFunctional.h"
 #include "Interface.h"
 
+/* REF_EXP is used to provide thresholds when comparing operands that are now
+small but were the result of operations on larger values.  It should the number
+of zeros after 1 for the maximum values used in the production of the
+operands. */
+
 namespace rstd {
 /*###########################################################################*/
 template <typename T>
@@ -26,56 +31,48 @@ template <typename T>
 	bool eps_is_less(const T & a, const T & b, const T & ref);
 
 /*===========================================================================*/
-template <typename T>
+template <typename T, int REF_EXP = -500>
 struct eps_equal_to : rbinary_function<const T &, const T &, bool> {
-	eps_equal_to(T ref = 0);
+	eps_equal_to();
 	bool operator()(const T & a, const T & b) const;
-
-private:
-	T ref_;
+		T ref_;
 };
 
 /*===========================================================================*/
-template <typename T>
+template <typename T, int REF_EXP = -500>
 struct eps_less : rbinary_function<const T &, const T &, bool> {
-	eps_less(T ref = 0);
+	eps_less();
 	bool operator()(const T & a, const T & b) const;
-
-private:
-	T ref_;
+		T ref_;
 };
 
 /*===========================================================================*/
-template <typename T>
+template <typename T, int REF_EXP = -500>
 struct eps_not_equal_to : rbinary_function<const T &, const T &, bool> {
-	eps_not_equal_to(T ref = 0);
+	eps_not_equal_to();
 	bool operator()(const T & a, const T & b) const;
-
-	T ref_;
+		T ref_;
 };
 
-template <typename T>
+template <typename T, int REF_EXP = -500>
 struct eps_greater : rbinary_function<const T &, const T &, bool> {
-	eps_greater(T ref = 0);
+	eps_greater();
 	bool operator()(const T & a, const T & b) const;
-
-	T ref_;
+		T ref_;
 };
 
-template <typename T>
+template <typename T, int REF_EXP = -500>
 struct eps_less_equal : rbinary_function<const T &, const T &, bool> {
-	eps_less_equal(T ref = 0);
+	eps_less_equal();
 	bool operator()(const T & a, const T & b) const;
-
-	T ref_;
+		T ref_;
 };
 
-template <typename T>
+template <typename T, int REF_EXP = -500>
 struct eps_greater_equal : rbinary_function<const T &, const T &, bool> {
-	eps_greater_equal(T ref = 0);
+	eps_greater_equal();
 	bool operator()(const T & a, const T & b) const;
-
-	T ref_;
+		T ref_;
 };
 
 /*===========================================================================*/
@@ -97,19 +94,14 @@ struct eps_dec : runary_function<const T &, T> {
 };
 
 /*###########################################################################*/
-template <typename T>
+template <typename T, int REF_EXP = -500>
 class eps_comp_obj {
 public:
-	eps_comp_obj(T ref = 0) : lt_(ref) {}
+	eps_comp_obj() : lt_(eps_less<T, REF_EXP>()) {}
 	comp_type operator()(const T & a, const T & b) const;
-
 private:
-		eps_less<T> lt_;
+		eps_less<T, REF_EXP> lt_;
 };
-
-/*===========================================================================*/
-template <typename T, T ref>
-	comp_type eps_comp(const T & a, const T & b);
 
 /*===========================================================================*/
 void Epsilon_test();
