@@ -25,6 +25,14 @@ void ResourceUse::print_to(ostream &os) const
 {
 	os << name_ << "(s/e = " << ts_ << "/" << te_ << ")";
 }
+
+// --------------------------------------------------
+Resource::Resource() :
+	name_(),
+	attrib_(),
+	exec_time_()
+{}
+
 // --------------------------------------------------
 void Resource::print_to(ostream &os) const
 {

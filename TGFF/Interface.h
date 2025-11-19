@@ -179,8 +179,8 @@ namespace COMPARABLE_NS_ {
 	template <typename T>
 	struct comparable {
 		enum { result = (same_or_derived<T, CompsRoot>::result ||
-			(sizeof(NO) != sizeof(make_instance<T>() < make_instance<T>())) &&
-			(sizeof(NO) != sizeof(make_instance<T>() == make_instance<T>()))) };
+			((sizeof(NO) != sizeof(make_instance<T>() < make_instance<T>())) &&
+			(sizeof(NO) != sizeof(make_instance<T>() == make_instance<T>())))) };
 	};
 }
 

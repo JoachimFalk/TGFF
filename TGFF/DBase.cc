@@ -8,6 +8,7 @@
 #include "RMath.h"
 
 #include <cmath>
+#include <cstring>
 #include <iostream>
 #include <iomanip>
 #include <algorithm>

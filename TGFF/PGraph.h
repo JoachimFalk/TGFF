@@ -58,6 +58,7 @@ private:
 	friend std::ostream &operator<<(std::ostream &os, /**/ const Resource &r)
 	  {r.print_to(os); return os;}
 public:
+	Resource();
 	ResourceAttrib& GetAttrib(std::string s);
 	void SetAttrib(std::string s, double v);
 };

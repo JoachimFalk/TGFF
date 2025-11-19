@@ -26,6 +26,7 @@ out information about the format of its parameters.  When
 run with an argument, X, it reads X.tgffopt and produces
 X.tgff and X.eps.
 
+
 ----
 Release Notes
 
@@ -37,6 +38,13 @@ previous version.  In order to make it easy for other researchers to
 produce your example sets, it is best to include the version of TGFF
 which you used, in addition to the TGFF parameters, when publishing an
 academic paper.  A brief description of changes to TGFF follows.
+
+----
+Release 3.5
+
+Minor updates to make building with gcc 4.3 easier.
+Pavel Ghosh has donated a tgff2dot.pl perl script to convert from .tgff format
+to .dot graph format for plotting with graphviz.
 
 ----
 Release 3.4
